@@ -1,0 +1,2030 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.gstatic.com wss://*.firebaseio.com; object-src 'none'; base-uri 'self';"
+  />
+  <title>Zrób to raz, a porządnie — Zlecenia i Wyceny</title>
+  <meta name="description" content="Zgłoszenia napraw wyłącznie na weekendy (najpóźniej do środy, maks. 4 osoby na dzień). Wycena przed naprawą, części zamawiam dopiero po Twoim potwierdzeniu." />
+
+  <!-- Podgląd linku (Open Graph — Messenger, WhatsApp, Facebook, SMS) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pl_PL" />
+  <meta property="og:site_name" content="Zrób to raz, a porządnie — Serwis" />
+  <meta property="og:title" content="Zrób to raz, a porządnie — Zapisy na weekend i wyceny" />
+  <meta property="og:description" content="Zgłoszenia przyjmuję najpóźniej do środy (maks. 4 osoby na dzień). Wybierz sobotę lub niedzielę, opisz usterkę i poczekaj na wycenę — części zamawiam dopiero po Twoim TAK." />
+  <meta property="og:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='630' viewBox='0 0 1200 630'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23090d16'/%3E%3Cstop offset='100%25' stop-color='%23111827'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='630' fill='url(%23bg)'/%3E%3Ccircle cx='990' cy='315' r='150' fill='%230ea5e9' fill-opacity='0.14' stroke='%2338bdf8' stroke-width='4'/%3E%3Ccircle cx='990' cy='315' r='76' fill='%230f172a' stroke='%237dd3fc' stroke-width='4'/%3E%3Ctext x='80' y='150' fill='%23fbbf24' font-family='Arial, sans-serif' font-size='28' font-weight='700' letter-spacing='2'%3EZAPISY NA NAPRAWY WEEKENDOWE%3C/text%3E%3Ctext x='80' y='245' fill='%23ffffff' font-family='Arial, sans-serif' font-size='64' font-weight='800'%3EZrób to raz, a porządnie%3C/text%3E%3Ctext x='80' y='325' fill='%2338bdf8' font-family='Arial, sans-serif' font-size='44' font-weight='700'%3ESerwis • Wyceny • Części po Twoim TAK%3C/text%3E%3Crect x='80' y='385' width='760' height='76' rx='16' fill='%231e293b'/%3E%3Ctext x='110' y='433' fill='%23f8fafc' font-family='Arial, sans-serif' font-size='28' font-weight='700'%3ESoboty i niedziele • Zgłoszenia do środy • Maks. 4/dzień%3C/text%3E%3Ctext x='80' y='525' fill='%23cbd5e1' font-family='Arial, sans-serif' font-size='26'%3E1. Dzień i godzina   2. Model i usterka   3. Wycena i SMS o odbiorze%3C/text%3E%3C/svg%3E" />
+  <meta property="og:image:type" content="image/svg+xml" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter / komunikatory -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Zrób to raz, a porządnie — Zapisy na weekend i wyceny" />
+  <meta name="twitter:description" content="Zgłoszenia przyjmuję najpóźniej do środy (maks. 4 osoby na dzień). Części zamawiam dopiero po potwierdzeniu wyceny." />
+  <meta name="twitter:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='630' viewBox='0 0 1200 630'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23090d16'/%3E%3Cstop offset='100%25' stop-color='%23111827'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='630' fill='url(%23bg)'/%3E%3Ccircle cx='990' cy='315' r='150' fill='%230ea5e9' fill-opacity='0.14' stroke='%2338bdf8' stroke-width='4'/%3E%3Ccircle cx='990' cy='315' r='76' fill='%230f172a' stroke='%237dd3fc' stroke-width='4'/%3E%3Ctext x='80' y='150' fill='%23fbbf24' font-family='Arial, sans-serif' font-size='28' font-weight='700' letter-spacing='2'%3EZAPISY NA NAPRAWY WEEKENDOWE%3C/text%3E%3Ctext x='80' y='245' fill='%23ffffff' font-family='Arial, sans-serif' font-size='64' font-weight='800'%3EZrób to raz, a porządnie%3C/text%3E%3Ctext x='80' y='325' fill='%2338bdf8' font-family='Arial, sans-serif' font-size='44' font-weight='700'%3ESerwis • Wyceny • Części po Twoim TAK%3C/text%3E%3Crect x='80' y='385' width='760' height='76' rx='16' fill='%231e293b'/%3E%3Ctext x='110' y='433' fill='%23f8fafc' font-family='Arial, sans-serif' font-size='28' font-weight='700'%3ESoboty i niedziele • Zgłoszenia do środy • Maks. 4/dzień%3C/text%3E%3Ctext x='80' y='525' fill='%23cbd5e1' font-family='Arial, sans-serif' font-size='26'%3E1. Dzień i godzina   2. Model i usterka   3. Wycena i SMS o odbiorze%3C/text%3E%3C/svg%3E" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .carbon-bg {
+      background-color: #0b0f17;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(245, 158, 11, 0.08), transparent 40%),
+        radial-gradient(circle at 85% 0%, rgba(56, 189, 248, 0.06), transparent 35%),
+        linear-gradient(180deg, #0b0f17 0%, #090d14 100%);
+    }
+  </style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            carbon: {
+              950: '#070a10',
+              900: '#0d121c',
+              850: '#131a28',
+              800: '#1a2336',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="carbon-bg min-h-screen text-slate-100 antialiased selection:bg-amber-400 selection:text-slate-950">
+  <!-- Pasek górny aplikacji -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-carbon-950/90 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3.5">
+      <div class="flex items-center gap-3">
+        <!-- Niebieski avatar z motywem zębatki, włącznika i napisem marki -->
+        <div class="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-slate-900 via-blue-950 to-sky-950 shadow-lg shadow-sky-500/25 ring-2 ring-sky-400/60 select-none">
+          <svg viewBox="0 0 100 100" class="h-11 w-11" aria-label="Avatar Zrób to raz, a porządnie">
+            <defs>
+              <radialGradient id="zrAvatarGlow" cx="50%" cy="50%" r="55%">
+                <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.35" />
+                <stop offset="70%" stop-color="#0369a1" stop-opacity="0.12" />
+                <stop offset="100%" stop-color="#020617" stop-opacity="0.9" />
+              </radialGradient>
+              <path id="zrTopArc" d="M 16,52 A 34,34 0 1,1 84,52" />
+              <path id="zrBottomArc" d="M 82,56 A 33,33 0 0,1 18,56" />
+            </defs>
+            <circle cx="50" cy="50" r="47" fill="url(#zrAvatarGlow)" stroke="#38bdf8" stroke-width="2.2" />
+            <g transform="translate(50,50)" fill="none" stroke="#38bdf8" stroke-width="2.5">
+              <circle r="13" fill="#0f172a" stroke="#7dd3fc" stroke-width="2" />
+              <path d="M0,-17 v4 M0,13 v4 M-17,0 h4 M13,0 h4 M-12,-12 l3,3 M9,9 l3,3 M12,-12 l-3,3 M-9,9 l-3,3" stroke-linecap="round" />
+              <path d="M-4.5,-5.5 A 7.2,7.2 0 1,0 4.5,-5.5" stroke="#e0f2fe" stroke-width="2.6" stroke-linecap="round" />
+              <line x1="0" y1="-8.5" x2="0" y2="-1.5" stroke="#e0f2fe" stroke-width="2.6" stroke-linecap="round" />
+            </g>
+            <text fill="#e0f2fe" font-size="8.2" font-weight="800" letter-spacing="1.1">
+              <textPath href="#zrTopArc" startOffset="50%" text-anchor="middle">ZRÓB TO RAZ</textPath>
+            </text>
+            <text fill="#7dd3fc" font-size="7.4" font-weight="800" letter-spacing="1">
+              <textPath href="#zrBottomArc" startOffset="50%" text-anchor="middle">A PORZĄDNIE</textPath>
+            </text>
+          </svg>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">
+              Zrób to raz, a porządnie <span class="text-sky-400 font-bold">-Serwis</span>
+            </h1>
+            <span id="connection-badge" class="hidden rounded-full border border-emerald-400/40 bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300"></span>
+          </div>
+          <p class="text-xs text-slate-400">Zapisy wyłącznie na weekendy • Zgłoszenia najpóźniej do środy • Części zamawiam po potwierdzeniu</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="inline-flex rounded-xl border border-slate-800 bg-carbon-900 p-1">
+          <button
+            id="btn-view-client"
+            type="button"
+            onclick="switchView('client')"
+            class="rounded-lg px-3 py-1.5 text-xs font-semibold transition bg-amber-400 text-slate-950"
+          >
+            Widok Klienta
+          </button>
+          <button
+            id="btn-view-admin"
+            type="button"
+            onclick="switchView('admin')"
+            class="rounded-lg px-3 py-1.5 text-xs font-semibold transition text-slate-300 hover:text-white"
+          >
+            Panel Serwisanta
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="toast-container" class="pointer-events-none fixed bottom-4 right-4 z-50 flex max-w-sm flex-col gap-2"></div>
+
+  <main class="mx-auto max-w-6xl px-4 py-6 sm:py-8">
+    <!-- ==================== WIDOK KLIENTA ==================== -->
+    <section id="view-client" class="space-y-6">
+      <div class="rounded-2xl border border-amber-400/30 bg-amber-400/10 p-4 sm:p-5">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div class="space-y-1">
+            <p class="text-xs font-bold uppercase tracking-wider text-amber-300">Jak działa zapis na weekend</p>
+            <h2 class="text-base sm:text-lg font-bold text-white">
+              Zgłoszenia przyjmuję najpóźniej do środy przed weekendem, a części zamawiam dopiero po Twoim potwierdzeniu wyceny.
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300">
+              Przyjmuję wyłącznie w <strong>soboty i niedziele</strong> (zapisy na dany weekend zamykają się w środę, abym zdążył wycenić i zamówić części przed weekendem). Odbiór ustalamy SMS-em, gdy telefon będzie gotowy.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <form id="client-booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-5 rounded-2xl border border-slate-800 bg-carbon-900/90 p-5 sm:p-6 shadow-xl">
+            <div class="border-b border-slate-800 pb-4">
+              <h3 class="text-lg font-extrabold text-white">Zgłoś usterkę na weekend</h3>
+              <p class="text-xs sm:text-sm text-slate-400">Wypełnij krótki formularz — odezwę się z wyceną przed weekendem.</p>
+            </div>
+
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label class="text-sm font-bold text-white">1. Wybierz dzień weekendowy (tylko Sobota / Niedziela)</label>
+                <span id="selected-day-summary" class="text-xs font-medium text-amber-300"></span>
+              </div>
+              <div id="weekend-days-grid" class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-3"></div>
+            </div>
+
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label class="text-sm font-bold text-white">2. Orientacyjna godzina przyjęcia telefonu</label>
+                <span class="text-xs text-slate-400">Mogę przyjąć kilka telefonów — wybierz pasującą godzinę</span>
+              </div>
+              <div id="time-slots-grid" class="grid grid-cols-3 gap-2 sm:grid-cols-4"></div>
+              <input type="hidden" id="selected-time-slot" value="10:00" />
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div class="space-y-1.5">
+                <label for="phone-model-select" class="block text-sm font-semibold text-slate-200">3. Model telefonu *</label>
+                <select
+                  id="phone-model-select"
+                  onchange="toggleCustomModelInput()"
+                  class="w-full rounded-xl border border-slate-700 bg-carbon-850 px-3.5 py-2.5 text-sm text-white focus:border-amber-400 focus:outline-none"
+                >
+                  <option value="">— Wybierz model —</option>
+                  <option value="iPhone 11">iPhone 11</option>
+                  <option value="iPhone 12 / 12 Pro">iPhone 12 / 12 Pro</option>
+                  <option value="iPhone 13">iPhone 13</option>
+                  <option value="iPhone 14">iPhone 14</option>
+                  <option value="iPhone 15">iPhone 15</option>
+                  <option value="iPhone 16">iPhone 16</option>
+                  <option value="Samsung Galaxy S21 / S22 / S23">Samsung Galaxy S21 / S22 / S23</option>
+                  <option value="Samsung Galaxy A52 / A53 / A54">Samsung Galaxy A52 / A53 / A54</option>
+                  <option value="Redmi / POCO">Redmi / POCO</option>
+                  <option value="INNY">Inny model (wpisz ręcznie)</option>
+                </select>
+                <input
+                  id="custom-phone-model"
+                  type="text"
+                  maxlength="80"
+                  placeholder="Np. iPhone 13 mini, Motorola Edge 40..."
+                  class="mt-2 hidden w-full rounded-xl border border-slate-700 bg-carbon-850 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"
+                />
+              </div>
+
+              <div class="space-y-1.5">
+                <label for="issue-type-select" class="block text-sm font-semibold text-slate-200">4. Główna usterka *</label>
+                <select
+                  id="issue-type-select"
+                  class="w-full rounded-xl border border-slate-700 bg-carbon-850 px-3.5 py-2.5 text-sm text-white focus:border-amber-400 focus:outline-none"
+                >
+                  <option value="">— Wybierz usterkę —</option>
+                  <option value="Rozbity ekran / dotyk">Rozbity ekran / dotyk</option>
+                  <option value="Szybka wymiana baterii">Szybka wymiana baterii</option>
+                  <option value="Gniazdo ładowania / nie ładuje">Gniazdo ładowania / nie ładuje</option>
+                  <option value="Zbite plecki / tylna klapka">Zbite plecki / tylna klapka</option>
+                  <option value="Aparat / szkło aparatu">Aparat / szkło aparatu</option>
+                  <option value="Mikrofon / głośnik / rozmowy">Mikrofon / głośnik / rozmowy</option>
+                  <option value="Przyciski (głośność / zasilanie / wyciszanie)">Przyciski (głośność / zasilanie / wyciszanie)</option>
+                  <option value="Brak reakcji / diagnostyka (bez zalania)">Brak reakcji / diagnostyka (bez zalania)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="space-y-2 rounded-xl border border-slate-800 bg-carbon-950/60 p-3.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label class="text-sm font-bold text-white">Preferencja części do wyceny</label>
+                <span class="text-[11px] text-slate-400">Możesz poprosić o zamiennik, oryginał albo obie wyceny do porównania</span>
+              </div>
+              <div id="part-preference-grid" class="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                <button
+                  type="button"
+                  data-pref="Zamiennik"
+                  onclick="selectPartPreference('Zamiennik')"
+                  class="part-pref-btn rounded-xl border border-slate-700 bg-carbon-850 px-3 py-2 text-xs font-bold text-slate-200 hover:border-amber-400/60 transition"
+                >
+                  Zamiennik
+                </button>
+                <button
+                  type="button"
+                  data-pref="Oryginał"
+                  onclick="selectPartPreference('Oryginał')"
+                  class="part-pref-btn rounded-xl border border-slate-700 bg-carbon-850 px-3 py-2 text-xs font-bold text-slate-200 hover:border-amber-400/60 transition"
+                >
+                  Oryginał
+                </button>
+                <button
+                  type="button"
+                  data-pref="Poproszę obie wyceny"
+                  onclick="selectPartPreference('Poproszę obie wyceny')"
+                  class="part-pref-btn rounded-xl border border-amber-400 bg-amber-400/20 px-3 py-2 text-xs font-extrabold text-amber-200 transition"
+                >
+                  Poproszę obie wyceny
+                </button>
+              </div>
+              <input type="hidden" id="client-part-preference" value="Poproszę obie wyceny" />
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div class="space-y-1.5 sm:col-span-2">
+                <label for="issue-description" class="block text-sm font-semibold text-slate-200">Opis usterki *</label>
+                <textarea
+                  id="issue-description"
+                  rows="3"
+                  maxlength="1200"
+                  required
+                  placeholder="Opisz krótko co się stało (np. ekran miga na zielono, bateria spada z 30% do 0%, telefon po upadku)..."
+                  class="w-full rounded-xl border border-slate-700 bg-carbon-850 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"
+                ></textarea>
+              </div>
+
+              <div class="space-y-1.5">
+                <label for="phone-imei" class="block text-sm font-semibold text-slate-200">IMEI (opcjonalnie)</label>
+                <input
+                  id="phone-imei"
+                  type="text"
+                  maxlength="20"
+                  inputmode="numeric"
+                  placeholder="Np. *#06# lub ostatnie cyfry"
+                  class="w-full rounded-xl border border-slate-700 bg-carbon-850 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"
+                />
+                <p class="text-[11px] text-slate-400">Pomaga dobrać właściwą rewizję części.</p>
+              </div>
+            </div>
+
+            <div class="space-y-3 rounded-xl border border-slate-800 bg-carbon-950/60 p-4">
+              <div>
+                <h4 class="text-sm font-bold text-white">5. Zdjęcia telefonu (opcjonalnie — przyspieszają wycenę)</h4>
+                <p class="text-xs text-slate-400">Dodaj zdjęcia z trzech ujęć, aby ocenić stan ramki, ekranu i plecków przed zamówieniem części.</p>
+              </div>
+
+              <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <div class="rounded-xl border border-slate-800 bg-carbon-900 p-3 space-y-2">
+                  <div class="text-xs font-bold text-amber-300">Przód telefonu</div>
+                  <input
+                    id="photo-front-input"
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
+                    onchange="handleAnglePhotoChange('front', this)"
+                    class="block w-full text-[11px] text-slate-300 file:mr-2 file:rounded-lg file:border-0 file:bg-slate-800 file:px-2.5 file:py-1.5 file:text-[11px] file:font-semibold file:text-amber-300 hover:file:bg-slate-700"
+                  />
+                  <input
+                    id="photo-front-note"
+                    type="text"
+                    maxlength="160"
+                    placeholder="Opis (np. pęknięte szkło w rogu)"
+                    oninput="updatePhotoNote('front', this.value)"
+                    class="w-full rounded-lg border border-slate-700 bg-carbon-850 px-2.5 py-1.5 text-xs text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"
+                  />
+                  <div id="photo-front-preview" class="hidden space-y-1.5 pt-1">
+                    <img id="photo-front-img" src="" alt="Podgląd przodu telefonu" class="h-24 w-full rounded-lg object-cover border border-slate-700" />
+                    <button type="button" onclick="clearAnglePhoto('front')" class="text-[11px] font-semibold text-rose-400 hover:text-rose-300">
+                      Usuń zdjęcie przodu
+                    </button>
+                  </div>
+                </div>
+
+                <div class="rounded-xl border border-slate-800 bg-carbon-900 p-3 space-y-2">
+                  <div class="text-xs font-bold text-amber-300">Bok telefonu</div>
+                  <input
+                    id="photo-side-input"
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
+                    onchange="handleAnglePhotoChange('side', this)"
+                    class="block w-full text-[11px] text-slate-300 file:mr-2 file:rounded-lg file:border-0 file:bg-slate-800 file:px-2.5 file:py-1.5 file:text-[11px] file:font-semibold file:text-amber-300 hover:file:bg-slate-700"
+                  />
+                  <input
+                    id="photo-side-note"
+                    type="text"
+                    maxlength="160"
+                    placeholder="Opis (np. wgniecenie przy przyciskach)"
+                    oninput="updatePhotoNote('side', this.value)"
+                    class="w-full rounded-lg border border-slate-700 bg-carbon-850 px-2.5 py-1.5 text-xs text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"
+                  />
+                  <div id="photo-side-preview" class="hidden space-y-1.5 pt-1">
+                    <img id="photo-side-img" src="" alt="Podgląd boku telefonu" class="h-24 w-full rounded-lg object-cover border border-slate-700" />
+                    <button type="button" onclick="clearAnglePhoto('side')" class="text-[11px] font-semibold text-rose-400 hover:text-rose-300">
+                      Usuń zdjęcie boku
+                    </button>
+                  </div>
+                </div>
+
+                <div class="rounded-xl border border-slate-800 bg-carbon-900 p-3 space-y-2">
+                  <div class="text-xs font-bold text-amber-300">Plecy telefonu</div>
+                  <input
+                    id="photo-back-input"
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
+                    onchange="handleAnglePhotoChange('back', this)"
+                    class="block w-full text-[11px] text-slate-300 file:mr-2 file:rounded-lg file:border-0 file:bg-slate-800 file:px-2.5 file:py-1.5 file:text-[11px] file:font-semibold file:text-amber-300 hover:file:bg-slate-700"
+                  />
+                  <input
+                    id="photo-back-note"
+                    type="text"
+                    maxlength="160"
+                    placeholder="Opis (np. rysy na szkle aparatu)"
+                    oninput="updatePhotoNote('back', this.value)"
+                    class="w-full rounded-lg border border-slate-700 bg-carbon-850 px-2.5 py-1.5 text-xs text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"
+                  />
+                  <div id="photo-back-preview" class="hidden space-y-1.5 pt-1">
+                    <img id="photo-back-img" src="" alt="Podgląd pleców telefonu" class="h-24 w-full rounded-lg object-cover border border-slate-700" />
+                    <button type="button" onclick="clearAnglePhoto('back')" class="text-[11px] font-semibold text-rose-400 hover:text-rose-300">
+                      Usuń zdjęcie pleców
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div class="space-y-1.5">
+                <label for="client-name" class="block text-sm font-semibold text-slate-200">6. Imię i nazwisko *</label>
+                <input
+                  id="client-name"
+                  type="text"
+                  maxlength="100"
+                  required
+                  placeholder="Np. Kuba Kowalski"
+                  class="w-full rounded-xl border border-slate-700 bg-carbon-850 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"
+                />
+              </div>
+
+              <div class="space-y-1.5">
+                <label for="client-contact" class="block text-sm font-semibold text-slate-200">Numer telefonu *</label>
+                <input
+                  id="client-contact"
+                  type="tel"
+                  maxlength="30"
+                  required
+                  placeholder="Np. 600 123 456"
+                  class="w-full rounded-xl border border-slate-700 bg-carbon-850 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <label class="flex items-start gap-2.5 rounded-xl border border-slate-800 bg-carbon-950/50 p-3 text-xs text-slate-300 cursor-pointer">
+              <input id="client-consent" type="checkbox" required class="mt-0.5 h-4 w-4 rounded border-slate-600 bg-carbon-800 text-amber-400 focus:ring-amber-400" />
+              <span>
+                Wyrażam zgodę na kontakt w sprawie wyceny naprawy, przyjęcia telefonu w wybrany weekend oraz wiadomości SMS o gotowości do odbioru. Części zamawiane są dopiero po akceptacji ceny.
+              </span>
+            </label>
+
+            <div id="client-form-error" class="hidden rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-2.5 text-xs font-semibold text-rose-300"></div>
+
+            <button
+              id="btn-submit-booking"
+              type="submit"
+              class="w-full rounded-xl bg-amber-400 px-5 py-3.5 text-sm font-extrabold text-slate-950 shadow-lg shadow-amber-400/20 hover:bg-amber-300 transition"
+            >
+              Wyślij zgłoszenie do wyceny
+            </button>
+          </form>
+
+          <div id="booking-confirmation-card" class="mt-5 hidden rounded-2xl border border-emerald-500/40 bg-emerald-500/10 p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="rounded-lg bg-emerald-500/20 px-2.5 py-1 text-xs font-bold text-emerald-300">Zgłoszenie przyjęte</span>
+              <span id="conf-ticket-id" class="font-mono text-sm font-extrabold text-white"></span>
+            </div>
+            <h4 class="mt-2 text-base font-bold text-white">Dziękuję! Mam już Twoje zgłoszenie.</h4>
+            <p id="conf-summary-text" class="mt-1 text-xs sm:text-sm text-slate-200"></p>
+            <p class="mt-2 text-xs text-slate-300">
+              Najpierw przygotuję wycenę i dam Ci znać. Części zamawiam dopiero po Twoim potwierdzeniu, a o odbiorze napiszę SMS-em, gdy telefon będzie gotowy.
+            </p>
+            <button
+              type="button"
+              onclick="resetConfirmationCard()"
+              class="mt-4 rounded-xl border border-emerald-400/40 bg-carbon-950/60 px-3.5 py-2 text-xs font-semibold text-emerald-200 hover:bg-carbon-900 transition"
+            >
+              Zgłoś kolejny telefon
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-4 lg:col-span-5">
+          <div class="rounded-2xl border border-slate-800 bg-carbon-900/90 p-5 space-y-3">
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-amber-300">Jak to wygląda krok po kroku</h3>
+            <ol class="space-y-2.5 text-xs sm:text-sm text-slate-300">
+              <li class="flex gap-2.5">
+                <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-400/20 text-[11px] font-bold text-amber-300">1</span>
+                <span>Wybierasz sobotę lub niedzielę (zapisy na dany weekend są otwarte do <strong>środy</strong>) i orientacyjną godzinę przyjęcia.</span>
+              </li>
+              <li class="flex gap-2.5">
+                <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-400/20 text-[11px] font-bold text-amber-300">2</span>
+                <span>Dodajesz model, usterkę oraz opcjonalnie zdjęcia (przód, bok, plecy) z krótkim opisem.</span>
+              </li>
+              <li class="flex gap-2.5">
+                <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-400/20 text-[11px] font-bold text-amber-300">3</span>
+                <span>Otrzymujesz wycenę — dopiero po Twoim <strong>TAK</strong> zamawiam potrzebne części przed weekendem.</span>
+              </li>
+              <li class="flex gap-2.5">
+                <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-400/20 text-[11px] font-bold text-amber-300">4</span>
+                <span>Po naprawie wysyłam Ci SMS-a z informacją, że telefon jest gotowy i kiedy można go odebrać.</span>
+              </li>
+            </ol>
+          </div>
+
+          <div class="rounded-2xl border border-slate-800 bg-carbon-900/90 p-5 space-y-2">
+            <h3 class="text-sm font-bold text-white">Dni napraw i terminy</h3>
+            <p class="text-xs leading-relaxed text-slate-300">
+              Naprawy realizuję wyłącznie w <strong>soboty i niedziele</strong>. Zgłoszenia na dany weekend przyjmuję najpóźniej do <strong>środy</strong> przed tym weekendem, aby zdążyć wycenić usterkę i zamówić części po Twoim potwierdzeniu.
+            </p>
+            <p class="text-xs leading-relaxed text-slate-400">
+              Jeśli wybrany weekend ma już zamknięty termin środowy, automatycznie możesz wybrać kolejny wolny weekend.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANEL SERWISANTA ==================== -->
+    <section id="view-admin" class="hidden space-y-6">
+      <div id="admin-login-box" class="mx-auto max-w-md rounded-2xl border border-slate-800 bg-carbon-900 p-6 shadow-xl space-y-4">
+        <div>
+          <span class="rounded-md bg-amber-400/15 px-2.5 py-1 text-[11px] font-bold text-amber-300">Strefa Serwisanta</span>
+          <h2 class="mt-2 text-xl font-extrabold text-white">Logowanie do panelu zleceń</h2>
+          <p class="mt-1 text-xs text-slate-400">
+            Zaloguj się kontem serwisanta utworzonym w Firebase Authentication.
+          </p>
+        </div>
+
+        <form onsubmit="handleAdminLogin(event)" class="space-y-3">
+          <div>
+            <label for="admin-email" class="block text-xs font-semibold text-slate-300">E-mail serwisanta</label>
+            <input
+              id="admin-email"
+              type="email"
+              required
+              autocomplete="username"
+              placeholder="Wpisz e-mail serwisanta"
+              class="mt-1 w-full rounded-xl border border-slate-700 bg-carbon-850 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"
+            />
+          </div>
+          <div>
+            <label for="admin-password" class="block text-xs font-semibold text-slate-300">Hasło</label>
+            <input
+              id="admin-password"
+              type="password"
+              required
+              autocomplete="current-password"
+              placeholder="••••••••"
+              class="mt-1 w-full rounded-xl border border-slate-700 bg-carbon-850 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"
+            />
+          </div>
+          <div id="admin-login-error" class="hidden rounded-xl border border-rose-500/40 bg-rose-500/10 px-3.5 py-2 text-xs font-semibold text-rose-300"></div>
+          <button
+            id="btn-admin-login"
+            type="submit"
+            class="w-full rounded-xl bg-amber-400 px-4 py-2.5 text-sm font-extrabold text-slate-950 hover:bg-amber-300 transition"
+          >
+            Zaloguj się
+          </button>
+        </form>
+      </div>
+
+      <div id="admin-dashboard" class="hidden space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-800 bg-carbon-900/90 px-4 py-3">
+          <div id="admin-session-info" class="text-xs font-semibold text-slate-300"></div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select
+              id="admin-weekend-filter"
+              onchange="renderAdminDashboard()"
+              class="rounded-xl border border-slate-700 bg-carbon-850 px-3 py-1.5 text-xs font-semibold text-white focus:border-amber-400 focus:outline-none"
+            >
+              <option value="ALL">Wszystkie weekendy</option>
+            </select>
+            <button
+              type="button"
+              onclick="handleAdminLogout()"
+              class="rounded-xl border border-slate-700 bg-carbon-850 px-3 py-1.5 text-xs font-bold text-slate-200 hover:border-rose-400/60 hover:text-rose-300 transition"
+            >
+              Wyloguj
+            </button>
+          </div>
+        </div>
+
+        <div id="firestore-rules-warning" class="hidden rounded-2xl border border-rose-500/40 bg-rose-500/10 p-4 text-xs text-rose-200 space-y-1.5">
+          <div class="font-extrabold text-rose-300">Brak dostępu do odczytu zgłoszeń w Firestore</div>
+          <p id="firestore-rules-warning-detail">
+            Sprawdź reguły bezpieczeństwa Cloud Firestore oraz czy konto serwisanta jest zalogowane w Firebase Authentication.
+          </p>
+        </div>
+
+        <div id="admin-db-status-bar" class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-carbon-950/70 px-4 py-2.5 text-xs text-slate-300">
+          <span id="admin-db-status-text">Łączenie z bazą zgłoszeń...</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onclick="seedSampleBookings()"
+              class="rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1 text-[11px] font-bold text-emerald-300 hover:bg-emerald-500/25 transition"
+            >
+              + Dodaj testowe zgłoszenia
+            </button>
+            <button
+              type="button"
+              onclick="refreshBookingsNow()"
+              class="rounded-lg border border-slate-700 bg-carbon-850 px-2.5 py-1 text-[11px] font-bold text-amber-300 hover:border-amber-400/60 transition"
+            >
+              Odśwież teraz
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div class="rounded-2xl border border-slate-800 bg-carbon-900 p-4">
+            <div class="text-xs text-slate-400">Wszystkie zgłoszenia</div>
+            <div id="stat-total" class="mt-1 text-2xl font-extrabold text-white">0</div>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-carbon-900 p-4">
+            <div class="text-xs text-slate-400">Czeka na wycenę / TAK</div>
+            <div id="stat-pending" class="mt-1 text-2xl font-extrabold text-amber-300">0</div>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-carbon-900 p-4">
+            <div class="text-xs text-slate-400">Potwierdzone (TAK)</div>
+            <div id="stat-confirmed" class="mt-1 text-2xl font-extrabold text-emerald-400">0</div>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-carbon-900 p-4">
+            <div class="text-xs text-slate-400">Szac. zysk netto (TAK)</div>
+            <div id="stat-profit" class="mt-1 text-2xl font-extrabold text-sky-400">0 zł</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div class="space-y-4 lg:col-span-8">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-base font-extrabold text-white">Kolejka zgłoszeń weekendowych</h3>
+              <div class="flex flex-wrap items-center gap-3">
+                <label class="flex items-center gap-2 text-xs text-slate-400 cursor-pointer">
+                  <input id="hide-rejected-checkbox" type="checkbox" onchange="renderAdminDashboard()" class="h-3.5 w-3.5 rounded border-slate-600 bg-carbon-800 text-amber-400" />
+                  <span>Ukryj odrzucone na liście</span>
+                </label>
+                <button
+                  type="button"
+                  onclick="deleteAllRejectedBookings()"
+                  class="rounded-lg border border-rose-500/40 bg-rose-500/10 px-2.5 py-1 text-xs font-bold text-rose-300 hover:bg-rose-500/20 transition"
+                >
+                  Usuń odrzucone
+                </button>
+              </div>
+            </div>
+            <div id="admin-bookings-list" class="space-y-4"></div>
+          </div>
+
+          <div class="lg:col-span-4">
+            <div class="sticky top-20 rounded-2xl border border-emerald-500/30 bg-carbon-900 p-5 space-y-4">
+              <div>
+                <span class="rounded-md bg-emerald-500/15 px-2 py-0.5 text-[11px] font-bold text-emerald-300">Lista zakupów części</span>
+                <h3 class="mt-1.5 text-base font-extrabold text-white">Do zamówienia (tylko TAK)</h3>
+                <p class="text-xs text-slate-400">
+                  Pojawiają się tu wyłącznie zlecenia, w których klient potwierdził wycenę (<span class="font-semibold text-emerald-300">TAK — Zamawiam część</span>).
+                </p>
+              </div>
+              <div id="parts-to-order-list" class="space-y-2.5 text-xs"></div>
+              <div class="border-t border-slate-800 pt-3 flex items-center justify-between text-xs">
+                <span class="text-slate-400">Łączny koszt części (TAK):</span>
+                <span id="parts-total-cost" class="font-extrabold text-white">0 zł</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal powiększenia zdjęcia z opisem ujęcia -->
+  <div id="photo-lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 backdrop-blur-sm" onclick="closePhotoLightbox()">
+    <div class="max-w-2xl w-full rounded-2xl border border-slate-700 bg-carbon-900 p-4 space-y-3" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div id="lightbox-title" class="text-sm font-extrabold text-amber-300"></div>
+          <div id="lightbox-note" class="text-xs text-slate-300"></div>
+        </div>
+        <button type="button" onclick="closePhotoLightbox()" class="rounded-lg border border-slate-700 px-2.5 py-1 text-xs font-bold text-slate-200 hover:text-white">
+          Zamknij
+        </button>
+      </div>
+      <img id="lightbox-img" src="" alt="Powiększone zdjęcie telefonu" class="max-h-[70vh] w-full rounded-xl object-contain bg-carbon-950" />
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged,
+    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+    import {
+      getFirestore,
+      collection,
+      getDocs,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      doc,
+      onSnapshot,
+      serverTimestamp,
+    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: 'AIzaSyBiHovQckTHb49DQ15lGGJucVCONByl56M',
+      authDomain: 'serwis-3a02c.firebaseapp.com',
+      projectId: 'serwis-3a02c',
+      storageBucket: 'serwis-3a02c.firebasestorage.app',
+      messagingSenderId: '43961798153',
+      appId: '1:43961798153:web:ece49c89a04ef7201df2d8',
+      measurementId: 'G-C6539NP9B1',
+    };
+
+    const STORAGE_KEY_BOOKINGS = 'serwis_weekendowy_bookings_v2';
+    const TIME_SLOTS = ['09:00', '10:00', '11:00', '12:00', '13:30', '15:00', '16:30', '18:00'];
+    const MAX_BOOKINGS_PER_DAY = 4;
+    const MAX_PHOTO_DATA_URL_LENGTH = 380000; // ok. 280 KB na skompresowane zdjęcie
+
+    const state = {
+      view: 'client',
+      selectedDateISO: null,
+      selectedTimeSlot: '10:00',
+      partPreference: 'Poproszę obie wyceny',
+      bookings: [],
+      photos: {
+        front: { dataUrl: '', note: '' },
+        side: { dataUrl: '', note: '' },
+        back: { dataUrl: '', note: '' },
+      },
+      isAdminAuthenticated: false,
+      adminUserEmail: '',
+      fbApp: null,
+      fbAuth: null,
+      fbDb: null,
+      fbConnected: false,
+      firestoreAccessError: false,
+      firestoreErrorCode: '',
+      lastSyncStatus: 'Łączenie z bazą zgłoszeń...',
+      unsubscribeBookings: null,
+    };
+
+    function toLocalISODate(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function parseISODate(isoStr) {
+      if (!isoStr || typeof isoStr !== 'string') return new Date();
+      const parts = isoStr.split('-').map(Number);
+      if (parts.length !== 3 || parts.some(Number.isNaN)) return new Date();
+      return new Date(parts[0], parts[1] - 1, parts[2], 12, 0, 0);
+    }
+
+    function formatPolishDay(isoStr) {
+      const dt = parseISODate(isoStr);
+      return dt.toLocaleDateString('pl-PL', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'short',
+      });
+    }
+
+    function getWednesdayCutoffForWeekendDay(weekendDayDate) {
+      const dow = weekendDayDate.getDay();
+      const daysBackToWednesday = dow === 6 ? 3 : 4;
+      return new Date(
+        weekendDayDate.getFullYear(),
+        weekendDayDate.getMonth(),
+        weekendDayDate.getDate() - daysBackToWednesday,
+        23,
+        59,
+        59,
+        999
+      );
+    }
+
+    function getAvailableWeekendDays(count = 6) {
+      const now = new Date();
+      const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0);
+      const results = [];
+      let cursor = new Date(todayMidnight);
+
+      for (let i = 0; i < 70 && results.length < count; i++) {
+        const dow = cursor.getDay();
+        if (dow === 6 || dow === 0) {
+          const cutoff = getWednesdayCutoffForWeekendDay(cursor);
+          if (now <= cutoff) {
+            const iso = toLocalISODate(cursor);
+            results.push({
+              iso,
+              dayName: dow === 6 ? 'Sobota' : 'Niedziela',
+              shortDate: cursor.toLocaleDateString('pl-PL', { day: '2-digit', month: '2-digit' }),
+              fullLabel: formatPolishDay(iso),
+              cutoffLabel: cutoff.toLocaleDateString('pl-PL', { day: '2-digit', month: '2-digit' }),
+            });
+          }
+        }
+        cursor.setDate(cursor.getDate() + 1);
+      }
+      return results;
+    }
+
+    function getDayBookingsCount(isoDate) {
+      if (!isoDate) return 0;
+      return state.bookings.filter(
+        (b) => b.weekendDate === isoDate && b.status !== 'ODRZUCONE'
+      ).length;
+    }
+
+    function isDayFull(isoDate) {
+      return getDayBookingsCount(isoDate) >= MAX_BOOKINGS_PER_DAY;
+    }
+
+    function sanitizePhoneHref(phone) {
+      const cleaned = String(phone || '').replace(/[^+\d]/g, '');
+      return cleaned || '';
+    }
+
+    function isSafeImageDataUrl(url) {
+      if (!url || typeof url !== 'string') return false;
+      return /^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/i.test(url) && url.length <= MAX_PHOTO_DATA_URL_LENGTH;
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const palette = {
+        success: 'border-emerald-400/50 bg-emerald-950/95 text-emerald-200',
+        error: 'border-rose-400/50 bg-rose-950/95 text-rose-200',
+        info: 'border-amber-400/40 bg-carbon-900/95 text-slate-100',
+      };
+
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto rounded-xl border px-4 py-3 text-xs font-semibold shadow-2xl transition ${palette[type] || palette.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 250);
+      }, 3200);
+    }
+
+    window.switchView = function switchView(targetView) {
+      state.view = targetView === 'admin' ? 'admin' : 'client';
+
+      const clientSec = document.getElementById('view-client');
+      const adminSec = document.getElementById('view-admin');
+      const btnClient = document.getElementById('btn-view-client');
+      const btnAdmin = document.getElementById('btn-view-admin');
+
+      if (state.view === 'admin') {
+        clientSec.classList.add('hidden');
+        adminSec.classList.remove('hidden');
+        btnAdmin.className = 'rounded-lg px-3 py-1.5 text-xs font-semibold transition bg-amber-400 text-slate-950';
+        btnClient.className = 'rounded-lg px-3 py-1.5 text-xs font-semibold transition text-slate-300 hover:text-white';
+        renderAdminAuthState();
+      } else {
+        adminSec.classList.add('hidden');
+        clientSec.classList.remove('hidden');
+        btnClient.className = 'rounded-lg px-3 py-1.5 text-xs font-semibold transition bg-amber-400 text-slate-950';
+        btnAdmin.className = 'rounded-lg px-3 py-1.5 text-xs font-semibold transition text-slate-300 hover:text-white';
+        renderClientWeekendSlots();
+        renderTimeSlots();
+      }
+    };
+
+    function renderClientWeekendSlots() {
+      const grid = document.getElementById('weekend-days-grid');
+      const summary = document.getElementById('selected-day-summary');
+      if (!grid) return;
+
+      const weekendDays = getAvailableWeekendDays(6);
+
+      if (weekendDays.length === 0) {
+        state.selectedDateISO = null;
+        if (summary) summary.textContent = 'Brak otwartych terminów';
+        grid.innerHTML = `
+          <div class="col-span-full rounded-xl border border-slate-800 bg-carbon-950/70 p-4 text-xs text-slate-400">
+            Obecnie nie ma otwartych terminów weekendowych. Spróbuj ponownie wkrótce.
+          </div>
+        `;
+        return;
+      }
+
+      const currentSelectedObj = weekendDays.find((d) => d.iso === state.selectedDateISO);
+
+      if (!currentSelectedObj || isDayFull(currentSelectedObj.iso)) {
+        const firstFreeDay = weekendDays.find((d) => !isDayFull(d.iso));
+        state.selectedDateISO = firstFreeDay ? firstFreeDay.iso : weekendDays[0].iso;
+      }
+
+      const activeDay = weekendDays.find((d) => d.iso === state.selectedDateISO) || weekendDays[0];
+      if (summary) {
+        const used = getDayBookingsCount(activeDay.iso);
+        const left = Math.max(0, MAX_BOOKINGS_PER_DAY - used);
+        summary.textContent = `Wybrano: ${activeDay.fullLabel} (${used}/${MAX_BOOKINGS_PER_DAY} • wolne: ${left} • do środy ${activeDay.cutoffLabel})`;
+      }
+
+      grid.innerHTML = weekendDays
+        .map((day) => {
+          const isSelected = day.iso === state.selectedDateISO;
+          const bookedCount = getDayBookingsCount(day.iso);
+          const full = bookedCount >= MAX_BOOKINGS_PER_DAY;
+
+          const cardClasses = full
+            ? 'border-rose-500/40 bg-rose-950/25 text-slate-400 opacity-75 cursor-not-allowed'
+            : isSelected
+              ? 'border-amber-400 bg-amber-400/15 text-white ring-1 ring-amber-400/50'
+              : 'border-slate-700/80 bg-carbon-850 text-slate-200 hover:border-amber-400/50';
+
+          const badgeText = full ? `Komplet ${bookedCount}/${MAX_BOOKINGS_PER_DAY}` : `${bookedCount}/${MAX_BOOKINGS_PER_DAY}`;
+
+          return `
+            <button
+              type="button"
+              ${full ? 'disabled' : ''}
+              onclick="selectWeekendDay('${day.iso}')"
+              class="flex flex-col items-start justify-between rounded-xl border p-3 text-left transition ${cardClasses}"
+            >
+              <div class="flex w-full items-center justify-between gap-1">
+                <span class="text-xs font-extrabold uppercase tracking-wide ${full ? 'text-rose-300' : isSelected ? 'text-amber-300' : 'text-sky-400'}">
+                  ${day.dayName}
+                </span>
+                <span class="rounded-md bg-carbon-950/80 px-1.5 py-0.5 text-[10px] font-semibold ${full ? 'text-rose-300' : 'text-slate-300'}">
+                  ${badgeText}
+                </span>
+              </div>
+              <div class="mt-1 text-sm font-bold text-white">${day.shortDate}</div>
+              <div class="mt-0.5 text-[10px] text-slate-400">
+                ${full ? 'Brak wolnych miejsc (limit 4/4)' : `Do środy ${day.cutoffLabel}`}
+              </div>
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    window.selectWeekendDay = function selectWeekendDay(isoDate) {
+      if (isDayFull(isoDate)) {
+        showToast(`Na ten dzień osiągnięto już limit ${MAX_BOOKINGS_PER_DAY} zgłoszeń.`, 'error');
+        return;
+      }
+      state.selectedDateISO = isoDate;
+      renderClientWeekendSlots();
+    };
+
+    function renderTimeSlots() {
+      const grid = document.getElementById('time-slots-grid');
+      const hiddenInput = document.getElementById('selected-time-slot');
+      if (!grid) return;
+
+      if (!state.selectedTimeSlot) {
+        state.selectedTimeSlot = TIME_SLOTS[1] || '10:00';
+      }
+      if (hiddenInput) {
+        hiddenInput.value = state.selectedTimeSlot;
+      }
+
+      grid.innerHTML = TIME_SLOTS.map((slot) => {
+        const active = slot === state.selectedTimeSlot;
+        const cls = active
+          ? 'border-amber-400 bg-amber-400 text-slate-950 font-extrabold'
+          : 'border-slate-700 bg-carbon-850 text-slate-200 font-semibold hover:border-amber-400/50';
+
+        return `
+          <button
+            type="button"
+            onclick="selectTimeSlot('${slot}')"
+            class="rounded-xl border px-2.5 py-2 text-xs transition ${cls}"
+          >
+            ${slot}
+          </button>
+        `;
+      }).join('');
+    }
+
+    window.selectTimeSlot = function selectTimeSlot(slot) {
+      if (!TIME_SLOTS.includes(slot)) return;
+      state.selectedTimeSlot = slot;
+      const hiddenInput = document.getElementById('selected-time-slot');
+      if (hiddenInput) hiddenInput.value = slot;
+      renderTimeSlots();
+    };
+
+    window.toggleCustomModelInput = function toggleCustomModelInput() {
+      const sel = document.getElementById('phone-model-select');
+      const customInp = document.getElementById('custom-phone-model');
+      if (!sel || !customInp) return;
+
+      if (sel.value === 'INNY') {
+        customInp.classList.remove('hidden');
+        customInp.focus();
+      } else {
+        customInp.classList.add('hidden');
+        customInp.value = '';
+      }
+    };
+
+    window.selectPartPreference = function selectPartPreference(pref) {
+      const allowed = ['Zamiennik', 'Oryginał', 'Poproszę obie wyceny'];
+      if (!allowed.includes(pref)) return;
+      state.partPreference = pref;
+      const hidden = document.getElementById('client-part-preference');
+      if (hidden) hidden.value = pref;
+
+      document.querySelectorAll('.part-pref-btn').forEach((btn) => {
+        const isCurrent = btn.getAttribute('data-pref') === pref;
+        btn.className = isCurrent
+          ? 'part-pref-btn rounded-xl border border-amber-400 bg-amber-400/20 px-3 py-2 text-xs font-extrabold text-amber-200 transition'
+          : 'part-pref-btn rounded-xl border border-slate-700 bg-carbon-850 px-3 py-2 text-xs font-bold text-slate-200 hover:border-amber-400/60 transition';
+      });
+    };
+
+    function compressImageFile(file, maxWidth = 800, quality = 0.68) {
+      return new Promise((resolve, reject) => {
+        if (!file || !file.type || !file.type.startsWith('image/')) {
+          reject(new Error('Nieprawidłowy format pliku.'));
+          return;
+        }
+        if (file.size > 15 * 1024 * 1024) {
+          reject(new Error('Plik jest zbyt duży (maks. 15 MB).'));
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            const dataUrl = canvas.toDataURL('image/jpeg', quality);
+            if (!isSafeImageDataUrl(dataUrl)) {
+              reject(new Error('Skompresowane zdjęcie przekracza dozwolony rozmiar.'));
+              return;
+            }
+            resolve(dataUrl);
+          };
+          img.onerror = () => reject(new Error('Nie udało się wczytać obrazu.'));
+          img.src = ev.target.result;
+        };
+        reader.onerror = () => reject(new Error('Błąd odczytu pliku.'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    window.handleAnglePhotoChange = async function handleAnglePhotoChange(angle, inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+
+      try {
+        const compressed = await compressImageFile(file);
+        state.photos[angle].dataUrl = compressed;
+        const previewBox = document.getElementById(`photo-${angle}-preview`);
+        const imgEl = document.getElementById(`photo-${angle}-img`);
+        if (imgEl) imgEl.src = compressed;
+        if (previewBox) previewBox.classList.remove('hidden');
+        showToast('Dodano zdjęcie poglądowe.', 'success');
+      } catch (err) {
+        console.error('Błąd przetwarzania zdjęcia:', err);
+        clearAnglePhoto(angle);
+        showToast(err.message || 'Nie udało się odczytać zdjęcia.', 'error');
+      }
+    };
+
+    window.updatePhotoNote = function updatePhotoNote(angle, text) {
+      if (state.photos[angle]) {
+        state.photos[angle].note = String(text || '').slice(0, 160);
+      }
+    };
+
+    window.clearAnglePhoto = function clearAnglePhoto(angle) {
+      if (state.photos[angle]) {
+        state.photos[angle].dataUrl = '';
+      }
+      const inp = document.getElementById(`photo-${angle}-input`);
+      const preview = document.getElementById(`photo-${angle}-preview`);
+      if (inp) inp.value = '';
+      if (preview) preview.classList.add('hidden');
+    };
+
+    function saveLocalBookings() {
+      try {
+        // Nie przechowujemy zdjęć w localStorage, aby nie przekroczyć limitu i ograniczyć ekspozycję danych
+        const lightweight = state.bookings.slice(0, 50).map((item) => ({
+          ...item,
+          photos: {
+            front: { dataUrl: '', note: item.photos?.front?.note || '' },
+            side: { dataUrl: '', note: item.photos?.side?.note || '' },
+            back: { dataUrl: '', note: item.photos?.back?.note || '' },
+          },
+        }));
+        localStorage.setItem(STORAGE_KEY_BOOKINGS, JSON.stringify(lightweight));
+      } catch (err) {
+        console.warn('Nie udało się zapisać zgłoszeń lokalnie:', err);
+      }
+    }
+
+    function loadLocalBookings() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_BOOKINGS);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            state.bookings = parsed.map((d, idx) => normalizeBookingDoc(d.id || `local-${idx}`, d));
+          }
+        }
+      } catch (err) {
+        console.warn('Nie udało się wczytać lokalnych zgłoszeń:', err);
+      }
+    }
+
+    function showFormError(msg) {
+      const errBox = document.getElementById('client-form-error');
+      if (!errBox) return;
+      if (!msg) {
+        errBox.classList.add('hidden');
+        errBox.textContent = '';
+      } else {
+        errBox.textContent = msg;
+        errBox.classList.remove('hidden');
+      }
+    }
+
+    window.handleBookingSubmit = async function handleBookingSubmit(event) {
+      event.preventDefault();
+      showFormError('');
+
+      const modelSelect = document.getElementById('phone-model-select').value;
+      const customModel = document.getElementById('custom-phone-model').value.trim();
+      const phoneModel = (modelSelect === 'INNY' ? customModel : modelSelect).slice(0, 80);
+      const issueType = document.getElementById('issue-type-select').value.slice(0, 80);
+      const issueDescription = document.getElementById('issue-description').value.trim().slice(0, 1200);
+      const imei = document.getElementById('phone-imei').value.trim().slice(0, 20);
+      const clientName = document.getElementById('client-name').value.trim().slice(0, 100);
+      const clientPhone = document.getElementById('client-contact').value.trim().slice(0, 30);
+      const consent = document.getElementById('client-consent').checked;
+
+      if (!state.selectedDateISO) {
+        showFormError('Wybierz dzień weekendowy.');
+        return;
+      }
+      if (isDayFull(state.selectedDateISO)) {
+        showFormError(`Wybrany dzień ma już komplet (${MAX_BOOKINGS_PER_DAY}/${MAX_BOOKINGS_PER_DAY} zgłoszeń). Wybierz inny dzień.`);
+        renderClientWeekendSlots();
+        return;
+      }
+      if (!phoneModel) {
+        showFormError('Wybierz lub wpisz model telefonu.');
+        return;
+      }
+      if (!issueType) {
+        showFormError('Wybierz główną usterkę.');
+        return;
+      }
+      if (!issueDescription) {
+        showFormError('Krótko opisz usterkę.');
+        return;
+      }
+      if (!clientName || !clientPhone) {
+        showFormError('Podaj imię i nazwisko oraz numer telefonu.');
+        return;
+      }
+      if (sanitizePhoneHref(clientPhone).length < 6) {
+        showFormError('Podaj poprawny numer telefonu.');
+        return;
+      }
+      if (!consent) {
+        showFormError('Zaakceptuj zgodę na kontakt w sprawie wyceny i odbioru.');
+        return;
+      }
+
+      const submitBtn = document.getElementById('btn-submit-booking');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Wysyłanie zgłoszenia...';
+      }
+
+      const ticketCode = `ZR-${Math.floor(1000 + Math.random() * 9000)}`;
+      const bookingData = {
+        ticketCode,
+        weekendDate: state.selectedDateISO,
+        timeSlot: TIME_SLOTS.includes(state.selectedTimeSlot) ? state.selectedTimeSlot : '10:00',
+        phoneModel,
+        issueType,
+        issueDescription,
+        imei,
+        partPreference: state.partPreference,
+        clientName,
+        clientPhone,
+        photos: {
+          front: {
+            dataUrl: isSafeImageDataUrl(state.photos.front.dataUrl) ? state.photos.front.dataUrl : '',
+            note: String(state.photos.front.note || '').slice(0, 160),
+          },
+          side: {
+            dataUrl: isSafeImageDataUrl(state.photos.side.dataUrl) ? state.photos.side.dataUrl : '',
+            note: String(state.photos.side.note || '').slice(0, 160),
+          },
+          back: {
+            dataUrl: isSafeImageDataUrl(state.photos.back.dataUrl) ? state.photos.back.dataUrl : '',
+            note: String(state.photos.back.note || '').slice(0, 160),
+          },
+        },
+        status: 'NOWE',
+        partName: '',
+        partCost: '',
+        quoteReplacement: '',
+        quoteOriginal: '',
+        serviceNotes: '',
+        createdAt: new Date().toISOString(),
+      };
+
+      try {
+        if (state.fbConnected && state.fbDb) {
+          await addDoc(collection(state.fbDb, 'weekendBookings'), {
+            ...bookingData,
+            serverCreatedAt: serverTimestamp(),
+          });
+        } else {
+          const localId = `local-${Date.now()}`;
+          state.bookings = [{ id: localId, ...bookingData }, ...state.bookings];
+          saveLocalBookings();
+        }
+
+        const confCard = document.getElementById('booking-confirmation-card');
+        const confTicket = document.getElementById('conf-ticket-id');
+        const confSummary = document.getElementById('conf-summary-text');
+
+        if (confTicket) confTicket.textContent = `Nr zgłoszenia: ${ticketCode}`;
+        if (confSummary) {
+          confSummary.textContent = `${phoneModel} (${issueType}) — termin: ${formatPolishDay(
+            state.selectedDateISO
+          )}, godz. ${bookingData.timeSlot}. Preferencja części: ${state.partPreference}.`;
+        }
+        if (confCard) confCard.classList.remove('hidden');
+
+        document.getElementById('client-booking-form').reset();
+        selectPartPreference('Poproszę obie wyceny');
+        toggleCustomModelInput();
+        ['front', 'side', 'back'].forEach((ang) => {
+          state.photos[ang] = { dataUrl: '', note: '' };
+          clearAnglePhoto(ang);
+        });
+
+        renderClientWeekendSlots();
+        showToast('Zgłoszenie zostało wysłane!', 'success');
+      } catch (err) {
+        console.error('Błąd wysyłania zgłoszenia:', err);
+        showFormError('Nie udało się wysłać zgłoszenia do bazy. Sprawdź połączenie z internetem oraz poprawność danych.');
+        showToast('Błąd wysyłania zgłoszenia', 'error');
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Wyślij zgłoszenie do wyceny';
+        }
+      }
+    };
+
+    window.resetConfirmationCard = function resetConfirmationCard() {
+      const confCard = document.getElementById('booking-confirmation-card');
+      if (confCard) confCard.classList.add('hidden');
+    };
+
+    function renderAdminAuthState() {
+      const loginBox = document.getElementById('admin-login-box');
+      const dashboard = document.getElementById('admin-dashboard');
+      const sessionInfo = document.getElementById('admin-session-info');
+      const rulesWarning = document.getElementById('firestore-rules-warning');
+      const rulesWarningDetail = document.getElementById('firestore-rules-warning-detail');
+      const statusText = document.getElementById('admin-db-status-text');
+
+      if (!loginBox || !dashboard) return;
+
+      if (state.isAdminAuthenticated) {
+        loginBox.classList.add('hidden');
+        dashboard.classList.remove('hidden');
+        if (sessionInfo) {
+          sessionInfo.textContent = `Zalogowano jako: ${state.adminUserEmail || 'serwisant'}`;
+        }
+        if (rulesWarning) {
+          if (state.firestoreAccessError) {
+            rulesWarning.classList.remove('hidden');
+            if (rulesWarningDetail) {
+              rulesWarningDetail.innerHTML = `Firebase zwrócił błąd dostępu (<code>${escapeHtml(state.firestoreErrorCode || 'permission-denied')}</code>). Upewnij się, że w Firebase Authentication włączono metodę Email/Password, a w regułach Firestore zezwolono na dostęp uwierzytelnionemu serwisantowi.`;
+            }
+          } else {
+            rulesWarning.classList.add('hidden');
+          }
+        }
+        if (statusText) {
+          statusText.textContent = `${state.lastSyncStatus} • Łącznie w pamięci: ${state.bookings.length}`;
+        }
+        populateAdminWeekendFilter();
+        renderAdminDashboard();
+      } else {
+        dashboard.classList.add('hidden');
+        loginBox.classList.remove('hidden');
+      }
+    }
+
+    window.handleAdminLogin = async function handleAdminLogin(event) {
+      event.preventDefault();
+      const emailInput = document.getElementById('admin-email').value.trim();
+      const passInput = document.getElementById('admin-password').value;
+      const errBox = document.getElementById('admin-login-error');
+      const loginBtn = document.getElementById('btn-admin-login');
+
+      if (errBox) {
+        errBox.classList.add('hidden');
+        errBox.textContent = '';
+      }
+
+      if (!state.fbAuth) {
+        if (errBox) {
+          errBox.textContent = 'Brak połączenia z Firebase Authentication.';
+          errBox.classList.remove('hidden');
+        }
+        return;
+      }
+
+      if (loginBtn) {
+        loginBtn.disabled = true;
+        loginBtn.textContent = 'Logowanie...';
+      }
+
+      try {
+        const cred = await signInWithEmailAndPassword(state.fbAuth, emailInput, passInput);
+        state.isAdminAuthenticated = true;
+        state.adminUserEmail = cred.user?.email || emailInput;
+        document.getElementById('admin-password').value = '';
+        renderAdminAuthState();
+        showToast('Zalogowano do Panelu Serwisanta', 'success');
+      } catch (authErr) {
+        console.error('Błąd logowania Firebase Auth:', authErr);
+        state.isAdminAuthenticated = false;
+        state.adminUserEmail = '';
+        if (errBox) {
+          errBox.textContent = 'Nieprawidłowy e-mail lub hasło serwisanta.';
+          errBox.classList.remove('hidden');
+        }
+        showToast('Błędne dane logowania', 'error');
+      } finally {
+        if (loginBtn) {
+          loginBtn.disabled = false;
+          loginBtn.textContent = 'Zaloguj się';
+        }
+      }
+    };
+
+    window.handleAdminLogout = async function handleAdminLogout() {
+      state.isAdminAuthenticated = false;
+      state.adminUserEmail = '';
+      state.bookings = [];
+      try {
+        localStorage.removeItem(STORAGE_KEY_BOOKINGS);
+        if (state.fbAuth) {
+          await signOut(state.fbAuth);
+        }
+      } catch (_e) {}
+      renderAdminAuthState();
+      showToast('Wylogowano z panelu', 'info');
+    };
+
+    function populateAdminWeekendFilter() {
+      const sel = document.getElementById('admin-weekend-filter');
+      if (!sel) return;
+
+      const currentVal = sel.value || 'ALL';
+      const dates = Array.from(new Set(state.bookings.map((b) => b.weekendDate).filter(Boolean))).sort();
+
+      sel.innerHTML =
+        `<option value="ALL">Wszystkie weekendy</option>` +
+        dates
+          .map((d) => `<option value="${escapeHtml(d)}">${escapeHtml(formatPolishDay(d))} (${escapeHtml(d)})</option>`)
+          .join('');
+
+      if (Array.from(sel.options).some((o) => o.value === currentVal)) {
+        sel.value = currentVal;
+      } else {
+        sel.value = 'ALL';
+      }
+    }
+
+    const STATUS_LABELS = {
+      NOWE: 'Nowe zgłoszenie',
+      WYCENA_WYSLANA: 'Wycena wysłana — czeka na TAK',
+      WYCE_WYS: 'Wycena wysłana — czeka na TAK',
+      POTWIERDZONE_TAK: 'TAK — Zamawiam część',
+      W_NAPRAWIE: 'W trakcie naprawy',
+      GOTOWE: 'Gotowe do odbioru',
+      ODRZUCONE: 'Odrzucone / rezygnacja',
+    };
+
+    function getStatusBadgeClass(status) {
+      switch (status) {
+        case 'POTWIERDZONE_TAK':
+          return 'border-emerald-400/50 bg-emerald-500/15 text-emerald-300';
+        case 'GOTOWE':
+          return 'border-sky-400/50 bg-sky-500/15 text-sky-300';
+        case 'W_NAPRAWIE':
+          return 'border-amber-400/50 bg-amber-500/15 text-amber-300';
+        case 'WYCE_WYS':
+        case 'WYCENA_WYSLANA':
+          return 'border-purple-400/50 bg-purple-500/15 text-purple-300';
+        case 'ODRZUCONE':
+          return 'border-rose-500/50 bg-rose-500/15 text-rose-300';
+        default:
+          return 'border-slate-600 bg-slate-800 text-slate-200';
+      }
+    }
+
+    function parsePriceNumber(val) {
+      const num = parseFloat(String(val || '').replace(',', '.').replace(/[^\d.]/g, ''));
+      return Number.isFinite(num) ? num : 0;
+    }
+
+    function renderAdminDashboard() {
+      const listContainer = document.getElementById('admin-bookings-list');
+      const partsListEl = document.getElementById('parts-to-order-list');
+      const partsTotalEl = document.getElementById('parts-total-cost');
+      const filterVal = document.getElementById('admin-weekend-filter')?.value || 'ALL';
+      const hideRejected = Boolean(document.getElementById('hide-rejected-checkbox')?.checked);
+
+      const filtered = state.bookings.filter((b) => {
+        if (filterVal !== 'ALL' && b.weekendDate !== filterVal) return false;
+        if (hideRejected && b.status === 'ODRZUCONE') return false;
+        return true;
+      });
+
+      const baseForStats = filterVal === 'ALL' ? state.bookings : state.bookings.filter((b) => b.weekendDate === filterVal);
+      const totalCount = baseForStats.length;
+      const pendingCount = baseForStats.filter(
+        (b) => b.status === 'NOWE' || b.status === 'WYCENA_WYSLANA' || b.status === 'WYCE_WYS'
+      ).length;
+      const confirmedItems = baseForStats.filter(
+        (b) => b.status === 'POTWIERDZONE_TAK' || b.status === 'W_NAPRAWIE' || b.status === 'GOTOWE'
+      );
+      const confirmedCount = confirmedItems.length;
+
+      let totalProfit = 0;
+      let totalPartsCost = 0;
+
+      confirmedItems.forEach((item) => {
+        const rep = parsePriceNumber(item.quoteReplacement);
+        const orig = parsePriceNumber(item.quoteOriginal);
+        const clientPrice = orig > 0 ? orig : rep;
+        const partCost = parsePriceNumber(item.partCost);
+        totalPartsCost += partCost;
+        if (clientPrice > 0) {
+          totalProfit += Math.max(0, clientPrice - partCost);
+        }
+      });
+
+      document.getElementById('stat-total').textContent = String(totalCount);
+      document.getElementById('stat-pending').textContent = String(pendingCount);
+      document.getElementById('stat-confirmed').textContent = String(confirmedCount);
+      document.getElementById('stat-profit').textContent = `${Math.round(totalProfit)} zł`;
+
+      if (partsTotalEl) {
+        partsTotalEl.textContent = `${Math.round(totalPartsCost)} zł`;
+      }
+
+      if (partsListEl) {
+        const partsOrders = state.bookings.filter(
+          (b) => b.status === 'POTWIERDZONE_TAK' || b.status === 'W_NAPRAWIE' || b.status === 'GOTOWE'
+        );
+        if (partsOrders.length === 0) {
+          partsListEl.innerHTML = `
+            <div class="rounded-xl border border-slate-800 bg-carbon-950/60 p-3 text-slate-400">
+              Brak części do zamówienia. Pojawią się tu po zmianie statusu zgłoszenia na <strong>TAK — Zamawiam część</strong>.
+            </div>
+          `;
+        } else {
+          partsListEl.innerHTML = partsOrders
+            .map((b) => {
+              const partLabel = b.partName ? b.partName : `${b.issueType} (${b.phoneModel})`;
+              const costLabel = b.partCost ? `${b.partCost} zł` : 'podaj koszt części';
+              return `
+                <div class="rounded-xl border border-emerald-500/25 bg-carbon-950/70 p-3 space-y-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-bold text-white">${escapeHtml(partLabel)}</span>
+                    <span class="font-mono text-[11px] font-bold text-emerald-300">${escapeHtml(costLabel)}</span>
+                  </div>
+                  <div class="text-[11px] text-slate-400">
+                    ${escapeHtml(b.phoneModel)} • ${escapeHtml(formatPolishDay(b.weekendDate))} (${escapeHtml(b.timeSlot || '')})
+                  </div>
+                </div>
+              `;
+            })
+            .join('');
+        }
+      }
+
+      if (!listContainer) return;
+
+      if (filtered.length === 0) {
+        listContainer.innerHTML = `
+          <div class="rounded-2xl border border-slate-800 bg-carbon-900 p-6 text-center space-y-3">
+            <p class="text-sm text-slate-300">W bazie nie ma obecnie żadnych zgłoszeń (lista jest pusta).</p>
+            <p class="text-xs text-slate-400">Możesz wygenerować 2 przykładowe zgłoszenia do przetestowania wycen i listy zakupów części albo wysłać nowe zgłoszenie w Widoku Klienta.</p>
+            <button
+              type="button"
+              onclick="seedSampleBookings()"
+              class="rounded-xl bg-amber-400 px-4 py-2 text-xs font-extrabold text-slate-950 hover:bg-amber-300 transition"
+            >
+              Dodaj 2 przykładowe zgłoszenia testowe
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      listContainer.innerHTML = filtered
+        .map((b) => {
+          const badgeCls = getStatusBadgeClass(b.status);
+          const statusText = STATUS_LABELS[b.status] || b.status;
+          const safeTel = sanitizePhoneHref(b.clientPhone);
+          const safeId = escapeHtml(b.id);
+
+          const photoAngles = [
+            { key: 'front', label: 'Przód' },
+            { key: 'side', label: 'Bok' },
+            { key: 'back', label: 'Plecy' },
+          ];
+
+          const photosHtml = photoAngles
+            .map((ang) => {
+              const p = (b.photos && b.photos[ang.key]) || {};
+              const hasValidPhoto = isSafeImageDataUrl(p.dataUrl);
+              if (!hasValidPhoto && !p.note) return '';
+              return `
+                <div class="rounded-xl border border-slate-800 bg-carbon-950/80 p-2 space-y-1.5">
+                  <div class="text-[11px] font-bold text-amber-300">${ang.label}</div>
+                  ${
+                    hasValidPhoto
+                      ? `<img src="${p.dataUrl}" alt="${ang.label}" onclick="openPhotoLightbox('${safeId}', '${ang.key}')" class="h-24 w-full cursor-pointer rounded-lg object-cover border border-slate-800 hover:opacity-90" />`
+                      : `<div class="flex h-24 items-center justify-center rounded-lg border border-dashed border-slate-800 text-[11px] text-slate-500">Brak zdjęcia</div>`
+                  }
+                  ${p.note ? `<div class="text-[11px] text-slate-300">${escapeHtml(p.note)}</div>` : ''}
+                </div>
+              `;
+            })
+            .filter(Boolean)
+            .join('');
+
+          return `
+            <article class="rounded-2xl border border-slate-800 bg-carbon-900 p-4 sm:p-5 space-y-4 shadow-lg">
+              <div class="flex flex-wrap items-start justify-between gap-2 border-b border-slate-800 pb-3">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-mono text-xs font-extrabold text-amber-300">${escapeHtml(b.ticketCode || b.id)}</span>
+                    <span class="rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${badgeCls}">${escapeHtml(statusText)}</span>
+                    <span class="text-xs font-semibold text-sky-300">${escapeHtml(formatPolishDay(b.weekendDate))} • godz. ${escapeHtml(b.timeSlot || '')} (${getDayBookingsCount(b.weekendDate)} w dniu)</span>
+                  </div>
+                  <h4 class="mt-1 text-base font-extrabold text-white">
+                    ${escapeHtml(b.phoneModel)} — <span class="text-amber-300">${escapeHtml(b.issueType)}</span>
+                  </h4>
+                  <p class="text-xs text-slate-400">
+                    Klient: <strong class="text-slate-200">${escapeHtml(b.clientName)}</strong> • Tel: ${
+                      safeTel
+                        ? `<a href="tel:${escapeHtml(safeTel)}" class="font-semibold text-sky-400 underline">${escapeHtml(b.clientPhone)}</a>`
+                        : `<span class="text-slate-300">${escapeHtml(b.clientPhone)}</span>`
+                    }
+                    ${b.imei ? ` • IMEI: <span class="font-mono text-slate-300">${escapeHtml(b.imei)}</span>` : ''}
+                  </p>
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <select
+                    onchange="updateBookingField('${safeId}', 'status', this.value)"
+                    class="rounded-xl border border-slate-700 bg-carbon-850 px-3 py-1.5 text-xs font-bold text-white focus:border-amber-400 focus:outline-none"
+                  >
+                    ${Object.entries(STATUS_LABELS)
+                      .map(([val, lbl]) => `<option value="${val}" ${b.status === val ? 'selected' : ''}>${lbl}</option>`)
+                      .join('')}
+                  </select>
+                  <button
+                    type="button"
+                    onclick="deleteBooking('${safeId}')"
+                    class="rounded-xl border border-rose-500/40 bg-rose-500/10 px-2.5 py-1.5 text-xs font-bold text-rose-300 hover:bg-rose-500/20 transition"
+                  >
+                    Usuń
+                  </button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 text-xs">
+                <div class="rounded-xl border border-slate-800 bg-carbon-950/60 p-3">
+                  <div class="font-bold text-slate-400">Opis usterki od klienta</div>
+                  <p class="mt-1 text-slate-200 whitespace-pre-line">${escapeHtml(b.issueDescription)}</p>
+                </div>
+                <div class="rounded-xl border border-slate-800 bg-carbon-950/60 p-3 space-y-1">
+                  <div class="font-bold text-slate-400">Preferencja części klienta</div>
+                  <div class="text-sm font-extrabold text-amber-300">${escapeHtml(b.partPreference || 'Poproszę obie wyceny')}</div>
+                </div>
+              </div>
+
+              ${photosHtml ? `<div class="grid grid-cols-1 gap-2.5 sm:grid-cols-3">${photosHtml}</div>` : ''}
+
+              <div class="grid grid-cols-1 gap-3 sm:grid-cols-4 pt-1">
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-400">Wycena: Zamiennik (zł)</label>
+                  <input
+                    type="text"
+                    maxlength="20"
+                    value="${escapeHtml(b.quoteReplacement || '')}"
+                    placeholder="Np. 190"
+                    onchange="updateBookingField('${safeId}', 'quoteReplacement', this.value)"
+                    class="mt-1 w-full rounded-xl border border-slate-700 bg-carbon-850 px-3 py-2 text-xs text-white focus:border-amber-400 focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-400">Wycena: Oryginał (zł)</label>
+                  <input
+                    type="text"
+                    maxlength="20"
+                    value="${escapeHtml(b.quoteOriginal || '')}"
+                    placeholder="Np. 340"
+                    onchange="updateBookingField('${safeId}', 'quoteOriginal', this.value)"
+                    class="mt-1 w-full rounded-xl border border-slate-700 bg-carbon-850 px-3 py-2 text-xs text-white focus:border-amber-400 focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-400">Nazwa części (do listy)</label>
+                  <input
+                    type="text"
+                    maxlength="120"
+                    value="${escapeHtml(b.partName || '')}"
+                    placeholder="Np. Ekran OLED iPhone 13"
+                    onchange="updateBookingField('${safeId}', 'partName', this.value)"
+                    class="mt-1 w-full rounded-xl border border-slate-700 bg-carbon-850 px-3 py-2 text-xs text-white focus:border-amber-400 focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-400">Twój koszt części (zł)</label>
+                  <input
+                    type="text"
+                    maxlength="20"
+                    value="${escapeHtml(b.partCost || '')}"
+                    placeholder="Np. 110"
+                    onchange="updateBookingField('${safeId}', 'partCost', this.value)"
+                    class="mt-1 w-full rounded-xl border border-slate-700 bg-carbon-850 px-3 py-2 text-xs text-white focus:border-amber-400 focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/80">
+                <div class="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onclick="copyQuoteSms('${safeId}')"
+                    class="rounded-xl bg-amber-400/15 border border-amber-400/40 px-3.5 py-2 text-xs font-bold text-amber-200 hover:bg-amber-400/25 transition"
+                  >
+                    Kopiuj SMS z wyceną
+                  </button>
+                  <button
+                    type="button"
+                    onclick="copyPickupSms('${safeId}')"
+                    class="rounded-xl bg-sky-500/15 border border-sky-400/40 px-3.5 py-2 text-xs font-bold text-sky-200 hover:bg-sky-500/25 transition"
+                  >
+                    Kopiuj SMS o odbiorze
+                  </button>
+                </div>
+                <span class="text-[11px] text-slate-500">Zmiany zapisują się automatycznie</span>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    window.updateBookingField = async function updateBookingField(bookingId, field, value) {
+      const allowedFields = ['status', 'quoteReplacement', 'quoteOriginal', 'partName', 'partCost', 'serviceNotes'];
+      if (!allowedFields.includes(field)) return;
+
+      const sanitizedValue = String(value || '').slice(0, 160);
+      const idx = state.bookings.findIndex((item) => item.id === bookingId);
+      if (idx === -1) return;
+
+      const updatedItem = { ...state.bookings[idx], [field]: sanitizedValue };
+      state.bookings[idx] = updatedItem;
+      saveLocalBookings();
+      renderAdminDashboard();
+
+      if (state.fbConnected && state.fbDb && !String(bookingId).startsWith('local-')) {
+        try {
+          await updateDoc(doc(state.fbDb, 'weekendBookings', bookingId), {
+            [field]: sanitizedValue,
+            updatedAt: new Date().toISOString(),
+          });
+        } catch (err) {
+          console.error('Błąd aktualizacji w Firestore:', err);
+          showToast('Nie udało się zapisać zmiany w Firestore.', 'error');
+        }
+      }
+    };
+
+    window.deleteBooking = async function deleteBooking(bookingId) {
+      state.bookings = state.bookings.filter((item) => item.id !== bookingId);
+      saveLocalBookings();
+      renderClientWeekendSlots();
+      renderAdminDashboard();
+
+      if (state.fbConnected && state.fbDb && !String(bookingId).startsWith('local-')) {
+        try {
+          await deleteDoc(doc(state.fbDb, 'weekendBookings', bookingId));
+          showToast('Usunięto zgłoszenie.', 'info');
+        } catch (err) {
+          console.error('Błąd usuwania z Firestore:', err);
+          showToast('Błąd przy usuwaniu w bazie.', 'error');
+        }
+      } else {
+        showToast('Usunięto zgłoszenie.', 'info');
+      }
+    };
+
+    window.deleteAllRejectedBookings = async function deleteAllRejectedBookings() {
+      const rejected = state.bookings.filter((b) => b.status === 'ODRZUCONE');
+      if (rejected.length === 0) {
+        showToast('Brak odrzuconych zgłoszeń do usunięcia.', 'info');
+        return;
+      }
+
+      state.bookings = state.bookings.filter((b) => b.status !== 'ODRZUCONE');
+      saveLocalBookings();
+      renderClientWeekendSlots();
+      renderAdminDashboard();
+
+      if (state.fbConnected && state.fbDb) {
+        for (const item of rejected) {
+          if (!String(item.id).startsWith('local-')) {
+            try {
+              await deleteDoc(doc(state.fbDb, 'weekendBookings', item.id));
+            } catch (err) {
+              console.error('Błąd usuwania odrzuconego:', err);
+            }
+          }
+        }
+      }
+      showToast(`Usunięto odrzucone zgłoszenia (${rejected.length}).`, 'success');
+    };
+
+    window.seedSampleBookings = async function seedSampleBookings() {
+      const availableDays = getAvailableWeekendDays(2);
+      const day1 = availableDays[0]?.iso || toLocalISODate(new Date());
+      const day2 = availableDays[1]?.iso || day1;
+
+      const samples = [
+        {
+          ticketCode: `ZR-${Math.floor(1000 + Math.random() * 9000)}`,
+          weekendDate: day1,
+          timeSlot: '10:00',
+          phoneModel: 'iPhone 13',
+          issueType: 'Rozbity ekran / dotyk',
+          issueDescription: 'Pęknięte szkło w prawym dolnym rogu, dotyk działa poprawnie, na dole lekka kreska.',
+          imei: '',
+          partPreference: 'Poproszę obie wyceny',
+          clientName: 'Kamil Testowy',
+          clientPhone: '600 111 222',
+          photos: { front: { dataUrl: '', note: '' }, side: { dataUrl: '', note: '' }, back: { dataUrl: '', note: '' } },
+          status: 'NOWE',
+          partName: 'Ekran OLED iPhone 13',
+          partCost: '140',
+          quoteReplacement: '230',
+          quoteOriginal: '390',
+          serviceNotes: '',
+          createdAt: new Date().toISOString(),
+        },
+        {
+          ticketCode: `ZR-${Math.floor(1000 + Math.random() * 9000)}`,
+          weekendDate: day2,
+          timeSlot: '12:00',
+          phoneModel: 'Samsung Galaxy A54',
+          issueType: 'Szybka wymiana baterii',
+          issueDescription: 'Bateria szybko spada poniżej 20%, telefon wyłącza się podczas zdjęć.',
+          imei: '',
+          partPreference: 'Zamiennik',
+          clientName: 'Ola Testowa',
+          clientPhone: '600 333 444',
+          photos: { front: { dataUrl: '', note: '' }, side: { dataUrl: '', note: '' }, back: { dataUrl: '', note: '' } },
+          status: 'POTWIERDZONE_TAK',
+          partName: 'Bateria EB-BG991ABY / A54',
+          partCost: '55',
+          quoteReplacement: '140',
+          quoteOriginal: '',
+          serviceNotes: '',
+          createdAt: new Date(Date.now() - 1000).toISOString(),
+        },
+      ];
+
+      try {
+        for (const item of samples) {
+          if (state.fbConnected && state.fbDb) {
+            await addDoc(collection(state.fbDb, 'weekendBookings'), {
+              ...item,
+              serverCreatedAt: serverTimestamp(),
+            });
+          } else {
+            state.bookings = [{ id: `local-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, ...item }, ...state.bookings];
+          }
+        }
+        if (!state.fbConnected || !state.fbDb) {
+          saveLocalBookings();
+          renderClientWeekendSlots();
+          renderAdminAuthState();
+        }
+        showToast('Dodano 2 przykładowe zgłoszenia testowe', 'success');
+      } catch (err) {
+        console.error('Błąd dodawania zgłoszeń testowych:', err);
+        showToast('Nie udało się dodać zgłoszeń testowych', 'error');
+      }
+    };
+
+    function copyTextToClipboard(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard
+          .writeText(text)
+          .then(() => showToast(successMsg, 'success'))
+          .catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg, 'success');
+      } catch (_err) {
+        showToast('Nie udało się skopiować SMS-a.', 'error');
+      } finally {
+        ta.remove();
+      }
+    }
+
+    window.copyQuoteSms = function copyQuoteSms(bookingId) {
+      const b = state.bookings.find((item) => item.id === bookingId);
+      if (!b) return;
+
+      const lines = [
+        `Cześć ${b.clientName}, tu Zrób to raz, a porządnie. Wycena dla ${b.phoneModel} (${b.issueType}) na termin ${formatPolishDay(b.weekendDate)} godz. ${b.timeSlot || ''}:`,
+      ];
+      if (b.quoteReplacement) lines.push(`- Zamiennik: ${b.quoteReplacement} zł`);
+      if (b.quoteOriginal) lines.push(`- Oryginał: ${b.quoteOriginal} zł`);
+      if (!b.quoteReplacement && !b.quoteOriginal) lines.push('- Wycena: [wpisz kwotę] zł');
+      lines.push('Odpisz TAK (oraz wybierz opcję), abym zamówił część przed weekendem.');
+
+      copyTextToClipboard(lines.join('\n'), 'Skopiowano SMS z wyceną');
+    };
+
+    window.copyPickupSms = function copyPickupSms(bookingId) {
+      const b = state.bookings.find((item) => item.id === bookingId);
+      if (!b) return;
+
+      const sms = `Cześć ${b.clientName}, tu Zrób to raz, a porządnie. Twój ${b.phoneModel} (${b.issueType}) jest już naprawiony i gotowy do odbioru. Daj znać SMS-em, o której Ci pasuje podjechać.`;
+      copyTextToClipboard(sms, 'Skopiowano SMS o odbiorze');
+    };
+
+    window.openPhotoLightbox = function openPhotoLightbox(bookingId, angleKey) {
+      const booking = state.bookings.find((item) => item.id === bookingId);
+      if (!booking || !booking.photos || !booking.photos[angleKey]) return;
+
+      const photoObj = booking.photos[angleKey];
+      if (!isSafeImageDataUrl(photoObj.dataUrl)) return;
+
+      const angleNames = {
+        front: 'Przód telefonu',
+        side: 'Bok telefonu',
+        back: 'Plecy telefonu',
+      };
+
+      const modal = document.getElementById('photo-lightbox-modal');
+      const titleEl = document.getElementById('lightbox-title');
+      const noteEl = document.getElementById('lightbox-note');
+      const imgEl = document.getElementById('lightbox-img');
+
+      if (titleEl) {
+        titleEl.textContent = `${angleNames[angleKey] || 'Zdjęcie'} — ${booking.phoneModel} (${booking.ticketCode || booking.id})`;
+      }
+      if (noteEl) {
+        noteEl.textContent = photoObj.note ? `Opis: ${photoObj.note}` : 'Brak dodatkowego opisu ujęcia.';
+      }
+      if (imgEl) {
+        imgEl.src = photoObj.dataUrl;
+      }
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    };
+
+    window.closePhotoLightbox = function closePhotoLightbox() {
+      const modal = document.getElementById('photo-lightbox-modal');
+      const imgEl = document.getElementById('lightbox-img');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+      if (imgEl) {
+        imgEl.src = '';
+      }
+    };
+
+    window.refreshBookingsNow = async function refreshBookingsNow() {
+      if (!state.isAdminAuthenticated) return;
+      if (state.fbDb) {
+        try {
+          const snap = await getDocs(collection(state.fbDb, 'weekendBookings'));
+          state.firestoreAccessError = false;
+          state.firestoreErrorCode = '';
+          const items = [];
+          snap.forEach((d) => items.push(normalizeBookingDoc(d.id, d.data())));
+          items.sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+          state.bookings = items;
+          state.lastSyncStatus = `Zsynchronizowano z Firestore (${items.length} zleceń)`;
+          saveLocalBookings();
+          renderClientWeekendSlots();
+          renderAdminAuthState();
+          showToast(`Pobrano ${items.length} zgłoszeń z bazy`, 'success');
+        } catch (err) {
+          console.error('Błąd odświeżania z Firestore:', err);
+          state.firestoreAccessError = true;
+          state.firestoreErrorCode = (err && err.code) || 'permission-denied';
+          state.lastSyncStatus = `Błąd odczytu Firestore (${state.firestoreErrorCode})`;
+          renderAdminAuthState();
+          showToast('Błąd odczytu z Firestore', 'error');
+        }
+      } else {
+        loadLocalBookings();
+        renderAdminAuthState();
+        showToast('Odświeżono lokalne zgłoszenia', 'info');
+      }
+    };
+
+    function normalizeBookingDoc(rawId, data) {
+      const safeData = data && typeof data === 'object' ? data : {};
+      let createdIso = safeData.createdAt || '';
+      if (!createdIso && safeData.serverCreatedAt && typeof safeData.serverCreatedAt.toDate === 'function') {
+        try {
+          createdIso = safeData.serverCreatedAt.toDate().toISOString();
+        } catch (_e) {
+          createdIso = '';
+        }
+      }
+      return {
+        id: String(rawId || ''),
+        ticketCode: String(safeData.ticketCode || `ZR-${String(rawId || '').slice(0, 4).toUpperCase()}`),
+        weekendDate: String(safeData.weekendDate || ''),
+        timeSlot: String(safeData.timeSlot || '10:00'),
+        phoneModel: String(safeData.phoneModel || 'Nie podano modelu'),
+        issueType: String(safeData.issueType || 'Naprawa'),
+        issueDescription: String(safeData.issueDescription || ''),
+        imei: String(safeData.imei || ''),
+        partPreference: String(safeData.partPreference || 'Poproszę obie wyceny'),
+        clientName: String(safeData.clientName || 'Klient'),
+        clientPhone: String(safeData.clientPhone || ''),
+        photos: safeData.photos || { front: {}, side: {}, back: {} },
+        status: String(safeData.status || 'NOWE'),
+        partName: String(safeData.partName || ''),
+        partCost: String(safeData.partCost || ''),
+        quoteReplacement: String(safeData.quoteReplacement || ''),
+        quoteOriginal: String(safeData.quoteOriginal || ''),
+        serviceNotes: String(safeData.serviceNotes || ''),
+        createdAt: String(createdIso || ''),
+      };
+    }
+
+    function startAdminListener() {
+      if (typeof state.unsubscribeBookings === 'function') {
+        state.unsubscribeBookings();
+        state.unsubscribeBookings = null;
+      }
+      if (!state.fbDb || !state.isAdminAuthenticated) return;
+
+      state.unsubscribeBookings = onSnapshot(
+        collection(state.fbDb, 'weekendBookings'),
+        (snap) => {
+          state.firestoreAccessError = false;
+          state.firestoreErrorCode = '';
+          const items = [];
+          snap.forEach((d) => {
+            items.push(normalizeBookingDoc(d.id, d.data()));
+          });
+          items.sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+          state.bookings = items;
+          state.lastSyncStatus = `Zsynchronizowano z Firestore (${items.length} zleceń)`;
+          saveLocalBookings();
+          renderClientWeekendSlots();
+          if (state.view === 'admin') {
+            renderAdminAuthState();
+          }
+        },
+        (err) => {
+          console.error('Błąd odczytu z Firestore:', err);
+          state.firestoreAccessError = true;
+          state.firestoreErrorCode = (err && err.code) || 'permission-denied';
+          state.lastSyncStatus = `Błąd odczytu Firestore (${state.firestoreErrorCode})`;
+          if (state.bookings.length === 0) {
+            loadLocalBookings();
+          }
+          if (state.view === 'admin') {
+            renderAdminAuthState();
+          }
+        }
+      );
+    }
+
+    function connectFirebase(cfg) {
+      try {
+        state.fbApp = initializeApp(cfg);
+        state.fbAuth = getAuth(state.fbApp);
+        state.fbDb = getFirestore(state.fbApp);
+        state.fbConnected = true;
+        state.lastSyncStatus = 'Połączono z Firebase Firestore';
+
+        const badge = document.getElementById('connection-badge');
+        if (badge) {
+          badge.textContent = 'Online';
+          badge.classList.remove('hidden');
+        }
+
+        onAuthStateChanged(state.fbAuth, (user) => {
+          if (user) {
+            state.isAdminAuthenticated = true;
+            state.adminUserEmail = user.email || 'serwisant';
+            startAdminListener();
+          } else {
+            state.isAdminAuthenticated = false;
+            state.adminUserEmail = '';
+            state.bookings = [];
+            if (typeof state.unsubscribeBookings === 'function') {
+              state.unsubscribeBookings();
+              state.unsubscribeBookings = null;
+            }
+          }
+          if (state.view === 'admin') {
+            renderAdminAuthState();
+          }
+        });
+      } catch (err) {
+        console.error('Błąd inicjalizacji Firebase:', err);
+        state.fbConnected = false;
+        state.lastSyncStatus = 'Brak połączenia z Firebase (tryb lokalny)';
+        showToast('Nie udało się połączyć z Firebase.', 'error');
+      }
+    }
+
+    renderClientWeekendSlots();
+    renderTimeSlots();
+    connectFirebase(DEFAULT_FIREBASE_CONFIG);
+  </script>
+</body>
+</html>
