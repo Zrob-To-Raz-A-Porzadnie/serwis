@@ -1177,9 +1177,7 @@
       event.preventDefault();
       showFormError('');
 
-      const modelSelect = document.getElementById('phone-model-select').value;
-      const customModel = document.getElementById('custom-phone-model').value.trim();
-      const phoneModel = (modelSelect === 'INNY' ? customModel : modelSelect).slice(0, 80);
+      const phoneModel = document.getElementById('phone-model-input').value.trim().slice(0, 80);
       const issueType = document.getElementById('issue-type-select').value.slice(0, 80);
       const issueDescription = document.getElementById('issue-description').value.trim().slice(0, 1200);
       const imei = document.getElementById('phone-imei').value.trim().slice(0, 20);
