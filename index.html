@@ -197,42 +197,6 @@
                     class="mt-2 hidden w-full rounded-xl border border-slate-700 bg-carbon-850 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"
                  />
               </div>
-            </div>
-
-            <script>
-              (function () {
-                 const select = document.getElementById('phone-model-select');
-                 const input = document.getElementById('custom-phone-model');
-                 if (!select || !input) return;
-
-                const hints = {
-                  iPhone: 'Wpisz model iPhone (np. 13, 14 Pro, 15)...',
-                  Samsung: 'Wpisz model Samsung (np. Galaxy S23, A54)...',
-                  Motorola: 'Wpisz model Motorola (np. Edge 40, G84)...',
-                  Huawei: 'Wpisz model Huawei (np. P30 Pro, Nova 11)...',
-                  Redmi: 'Wpisz model Redmi (np. Note 12, POCO X5)...',
-                  Realme: 'Wpisz model Realme (np. 11 Pro, C55)...',
-                  INNY: 'Wpisz markę i model...'
-                };
-
-                function updateModelInput() {
-                  const brand = select.value;
-                  if (!brand) {
-                    input.classList.add('hidden');
-                    input.required = false;
-                    input.value = '';
-                    return;
-                  }
-                  input.placeholder = hints[brand] || 'Wpisz model...';
-                  input.classList.remove('hidden');
-                  input.required = true;
-                  input.focus();
-                }
-
-                select.addEventListener('change', updateModelInput);
-                window.toggleCustomModelInput = updateModelInput;
-              })();
-            </script>
               <div class="space-y-1.5">
                 <label for="issue-type-select" class="block text-sm font-semibold text-slate-200">4. Główna usterka *</label>
                 <select
