@@ -173,30 +173,143 @@
             </div>
 
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div class="space-y-1.5">
-                <label for="phone-model-select" class="block text-sm font-semibold text-slate-200">3. Model telefonu *</label>
-                <select
-                  id="phone-model-select"
-                  onchange="toggleCustomModelInput()"
-                  class="w-full rounded-xl border border-slate-700 bg-carbon-850 px-3.5 py-2.5 text-sm text-white focus:border-amber-400 focus:outline-none"
-                >
-                  <option value="">— Wybierz model —</option>
-                  <option value="IPhone">IPhone</option>
-                  <option value="Samsung">Samsung</option>
-                  <option value="Motorola">Motorola</option>
-                  <option value="Huawei">Huawei</option>
-                  <option value="Redmi">Redmi</option>
-                  <option value="Realme">Realme (podaj model)</option>
-                  <option value="INNY">Inny model (wpisz ręcznie)</option>
-                  </select>
-                  <input
-                    id="custom-phone-model"
-                    type="text"
-                    maxlength="80"
-                    placeholder="Wpisz model np. Infinix Note 40 Pro"
-                    class="mt-2 hidden w-full rounded-xl border border-slate-700 bg-carbon-850 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"
-                 />
-              </div>
+ <div class="relative space-y-1.5" id="phone-model-picker">
+  <label for="phone-model-input" class="block text-sm font-semibold text-slate-200">
+    3. Model telefonu *
+  </label>
+
+  <input
+    id="phone-model-input"
+    type="text"
+    maxlength="80"
+    required
+    autocomplete="off"
+    placeholder="Wpisz 1. literę (np. iPhone, Samsung, Motorola) lub kliknij..."
+    class="w-full rounded-xl border border-slate-700 bg-carbon-850 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"
+  />
+  <input id="custom-phone-model" type="hidden" />
+
+  <div
+    id="phone-model-suggestions"
+    class="absolute left-0 right-0 top-full z-40 mt-1 hidden max-h-64 overflow-y-auto rounded-xl border border-slate-700 bg-carbon-900 shadow-2xl"
+  ></div>
+</div>
+
+<script>
+  (function () {
+    const PHONE_DB = [
+      // iPhone
+      'iPhone SE (2020)', 'iPhone SE (2022)',
+      'iPhone 11', 'iPhone 11 Pro', 'iPhone 11 Pro Max',
+      'iPhone 12 mini', 'iPhone 12', 'iPhone 12 Pro', 'iPhone 12 Pro Max',
+      'iPhone 13 mini', 'iPhone 13', 'iPhone 13 Pro', 'iPhone 13 Pro Max',
+      'iPhone 14', 'iPhone 14 Plus', 'iPhone 14 Pro', 'iPhone 14 Pro Max',
+      'iPhone 15', 'iPhone 15 Plus', 'iPhone 15 Pro', 'iPhone 15 Pro Max',
+      'iPhone 16', 'iPhone 16 Plus', 'iPhone 16 Pro', 'iPhone 16 Pro Max',
+      'iPhone 17', 'iPhone 17 Air', 'iPhone 17 Pro', 'iPhone 17 Pro Max',
+      'Samsung Galaxy A14', 'Samsung Galaxy A15', 'Samsung Galaxy A16',
+      'Samsung Galaxy A25', 'Samsung Galaxy A34', 'Samsung Galaxy A35', 'Samsung Galaxy A36',
+      'Samsung Galaxy A52', 'Samsung Galaxy A52s', 'Samsung Galaxy A53', 'Samsung Galaxy A54', 'Samsung Galaxy A55', 'Samsung Galaxy A56',
+      'Samsung Galaxy S21', 'Samsung Galaxy S21 FE', 'Samsung Galaxy S21 Ultra',
+      'Samsung Galaxy S22', 'Samsung Galaxy S22+', 'Samsung Galaxy S22 Ultra',
+      'Samsung Galaxy S23', 'Samsung Galaxy S23 FE', 'Samsung Galaxy S23+', 'Samsung Galaxy S23 Ultra',
+      'Samsung Galaxy S24', 'Samsung Galaxy S24 FE', 'Samsung Galaxy S24+', 'Samsung Galaxy S24 Ultra',
+      'Samsung Galaxy S25', 'Samsung Galaxy S25+', 'Samsung Galaxy S25 Ultra',
+      'Motorola Moto G32', 'Motorola Moto G34', 'Motorola Moto G54', 'Motorola Moto G84',
+      'Motorola Edge 40', 'Motorola Edge 40 Neo', 'Motorola Edge 50', 'Motorola Edge 50 Neo', 'Motorola Edge 50 Pro', 'Motorola Edge 50 Ultra',
+      'Huawei P30', 'Huawei P30 Pro', 'Huawei P40 Lite', 'Huawei Nova 11', 'Huawei Nova 12',
+      'Honor 90', 'Honor 200', 'Honor Magic6 Lite',
+      'Redmi Note 11', 'Redmi Note 11 Pro',
+      'Redmi Note 12', 'Redmi Note 12 Pro', 'Redmi Note 12 Pro+',
+      'Redmi Note 13', 'Redmi Note 13 Pro', 'Redmi Note 13 Pro+',
+      'Redmi Note 14', 'Redmi Note 14 Pro', 'Redmi Note 14 Pro+',
+      'POCO X5', 'POCO X5 Pro', 'POCO X6', 'POCO X6 Pro', 'POCO X7', 'POCO X7 Pro',
+      'Xiaomi 13', 'Xiaomi 13T', 'Xiaomi 14', 'Xiaomi 14T',
+      'Realme C55', 'Realme C67', 'Realme 11 Pro', 'Realme 12 Pro', 'Realme GT 6',
+      'Google Pixel 7a', 'Google Pixel 8', 'Google Pixel 8a', 'Google Pixel 8 Pro', 'Google Pixel 9', 'Google Pixel 9 Pro',
+      'Infinix Note 40 Pro', 'Nothing Phone (2a)'
+    ];
+
+    const input = document.getElementById('phone-model-input');
+    const hiddenCustom = document.getElementById('custom-phone-model');
+    const menu = document.getElementById('phone-model-suggestions');
+    const picker = document.getElementById('phone-model-picker');
+    if (!input || !menu || !picker) return;
+
+    const escapeHtml = (s) =>
+      s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+    function syncLegacyValue() {
+      if (hiddenCustom) hiddenCustom.value = input.value.trim();
+    }
+
+    function renderSuggestions(query) {
+      const q = (query || '').trim().toLowerCase();
+      const starts = [];
+      const contains = [];
+      for (const model of PHONE_DB) {
+        const lower = model.toLowerCase();
+        if (!q || lower.startsWith(q)) {
+          starts.push(model);
+        } else if (lower.includes(q)) {
+          contains.push(model);
+        }
+      }
+      const matches = [...starts, ...contains].slice(0, 25);
+
+      const rows = matches
+        .map(
+          (model) =>
+            `<button type="button" data-model="${escapeHtml(model)}" class="block w-full px-3.5 py-2.5 text-left text-sm text-slate-100 hover:bg-slate-800 active:bg-amber-500/20">${escapeHtml(model)}</button>`
+        )
+        .join('');
+
+      const manualHint = q
+        ? `<div class="border-t border-slate-800 px-3.5 py-2.5 text-xs text-amber-400">Brak na liście? Zostaw wpis: <span class="font-semibold text-white">"${escapeHtml(query.trim())}"</span></div>`
+        : `<button type="button" data-clear="1" class="block w-full border-t border-slate-800 px-3.5 py-2.5 text-left text-xs font-semibold text-amber-400 hover:bg-slate-800">Inny model — wpisz własną nazwę</button>`;
+
+      menu.innerHTML = (rows || '') + manualHint;
+      menu.classList.remove('hidden');
+    }
+
+    input.addEventListener('pointerdown', () => {
+      setTimeout(() => renderSuggestions(input.value), 0);
+    });
+    input.addEventListener('focus', () => renderSuggestions(input.value));
+    input.addEventListener('input', () => {
+      syncLegacyValue();
+      renderSuggestions(input.value);
+    });
+
+    menu.addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+
+      if (btn.dataset.clear) {
+        input.value = '';
+        syncLegacyValue();
+        menu.classList.add('hidden');
+        input.focus();
+        return;
+      }
+
+      if (btn.dataset.model) {
+        input.value = btn.dataset.model;
+        syncLegacyValue();
+        menu.classList.add('hidden');
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!picker.contains(e.target)) {
+        menu.classList.add('hidden');
+      }
+    });
+    window.getSelectedPhoneModel = function () {
+      return input.value.trim();
+    };
+  })();
+</script>
               <div class="space-y-1.5">
                 <label for="issue-type-select" class="block text-sm font-semibold text-slate-200">4. Główna usterka *</label>
                 <select
