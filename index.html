@@ -173,64 +173,104 @@
             </div>
 
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div class="space-y-1.5">
-                <label for="phone-model-input" class="block text-sm font-semibold text-slate-200">
-                  3. Model telefonu *
-                </label>
-                <input
-                  id="phone-model-input"
-                  list="phone-models-list"
-                  type="text"
-                  maxlength="80"
-                  required
-                  placeholder="Kliknij lub wpisz np. moto, iphone 13, s24..."
-                  class="w-full rounded-xl border border-slate-700 bg-carbon-850 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"
-                />
-                <datalist id="phone-models-list">
-                  <option value="iPhone SE (2020)">iPhone SE (2020)</option>
-                  <option value="iPhone SE (2022)">iPhone SE (2022)</option>
-                  <option value="iPhone 11">iPhone 11</option>
-                  <option value="iPhone 11 Pro">iPhone 11 Pro</option>
-                  <option value="iPhone 11 Pro Max">iPhone 11 Pro Max</option>
-                  <option value="iPhone 12 mini">iPhone 12 mini</option>
-                  <option value="iPhone 12">iPhone 12</option>
-                  <option value="iPhone 12 Pro">iPhone 12 Pro</option>
-                  <option value="iPhone 12 Pro Max">iPhone 12 Pro Max</option>
-                  <option value="iPhone 13 mini">iPhone 13 mini</option>
-                  <option value="iPhone 13">iPhone 13</option>
-                  <option value="iPhone 13 Pro">iPhone 13 Pro</option>
-                  <option value="iPhone 13 Pro Max">iPhone 13 Pro Max</option>
-                  <option value="iPhone 14">iPhone 14</option>
-                  <option value="iPhone 14 Plus">iPhone 14 Plus</option>
-                  <option value="iPhone 14 Pro">iPhone 14 Pro</option>
-                  <option value="iPhone 14 Pro Max">iPhone 14 Pro Max</option>
-                  <option value="iPhone 15">iPhone 15</option>
-                  <option value="iPhone 15 Plus">iPhone 15 Plus</option>
-                  <option value="iPhone 15 Pro">iPhone 15 Pro</option>
-                  <option value="iPhone 15 Pro Max">iPhone 15 Pro Max</option>
-                  <option value="iPhone 16">iPhone 16</option>
-                  <option value="iPhone 16 Plus">iPhone 16 Plus</option>
-                  <option value="iPhone 16 Pro">iPhone 16 Pro</option>
-                  <option value="iPhone 16 Pro Max">iPhone 16 Pro Max</option>
-                  <option value="iPhone 17">iPhone 17</option>
-                  <option value="iPhone 17 Pro">iPhone 17 Pro</option>
-                  <option value="iPhone 17 Pro Max">iPhone 17 Pro Max</option>
-                  <option value="">— Wybierz model —</option>
-                  <option value="IPhone">IPhone</option>
-                  <option value="Samsung">Samsung</option>
-                  <option value="Motorola">Motorola</option>
-                  <option value="Huawei">Huawei</option>
-                  <option value="Redmi">Redmi</option>
-                  <option value="Realme">Realme (podaj model)</option>
-                  <option value="INNY">Inny model (wpisz ręcznie)</option>
-                  </select>
-                  <input
-                    id="custom-phone-model"
-                    type="text"
-                    maxlength="80"
-                    placeholder="Wpisz model np. Infinix Note 40 Pro"
-                    class="mt-2 hidden w-full rounded-xl border border-slate-700 bg-carbon-850 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"
-                 />
+            <div class="relative space-y-1.5" id="model-picker">
+              <label for="phone-model-input" class="block text-sm font-semibold text-slate-200">
+                3. Model telefonu *
+              </label>
+            
+              <input
+                id="phone-model-input"
+                type="text"
+                maxlength="80"
+                required
+                autocomplete="off"
+                placeholder="Kliknij lub wpisz np. moto, iphone 13, s24..."
+                class="w-full rounded-xl border border-slate-700 bg-carbon-850 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"
+              />
+            
+              <div
+                id="phone-model-dropdown"
+                class="absolute left-0 right-0 top-full z-30 mt-1 hidden max-h-60 overflow-y-auto rounded-xl border border-slate-700 bg-carbon-900 shadow-xl"
+              ></div>
+            </div>
+            
+            <script>
+              (function () {
+                const MODELS = [
+                  'iPhone 11', 'iPhone 11 Pro', 'iPhone 11 Pro Max',
+                  'iPhone 12 mini', 'iPhone 12', 'iPhone 12 Pro', 'iPhone 12 Pro Max',
+                  'iPhone 13 mini', 'iPhone 13', 'iPhone 13 Pro', 'iPhone 13 Pro Max',
+                  'iPhone 14', 'iPhone 14 Plus', 'iPhone 14 Pro', 'iPhone 14 Pro Max',
+                  'iPhone 15', 'iPhone 15 Plus', 'iPhone 15 Pro', 'iPhone 15 Pro Max',
+                  'iPhone 16', 'iPhone 16 Plus', 'iPhone 16 Pro', 'iPhone 16 Pro Max',
+                  'Samsung Galaxy A52', 'Samsung Galaxy A53', 'Samsung Galaxy A54', 'Samsung Galaxy A55',
+                  'Samsung Galaxy S22', 'Samsung Galaxy S22+', 'Samsung Galaxy S22 Ultra',
+                  'Samsung Galaxy S23', 'Samsung Galaxy S23+', 'Samsung Galaxy S23 Ultra',
+                  'Samsung Galaxy S24', 'Samsung Galaxy S24+', 'Samsung Galaxy S24 Ultra',
+                  'Motorola Moto G32', 'Motorola Moto G54', 'Motorola Moto G84',
+                  'Motorola Edge 40', 'Motorola Edge 40 Neo', 'Motorola Edge 50', 'Motorola Edge 50 Pro', 'Motorola Edge 50 Ultra',
+                  'Redmi Note 12', 'Redmi Note 12 Pro', 'Redmi Note 13', 'Redmi Note 13 Pro',
+                  'POCO X6', 'POCO X6 Pro'
+                ];
+            
+                const input = document.getElementById('phone-model-input');
+                const dropdown = document.getElementById('phone-model-dropdown');
+                const picker = document.getElementById('model-picker');
+                if (!input || !dropdown || !picker) return;
+            
+                function renderList(filterText = '') {
+                  const q = filterText.trim().toLowerCase();
+                  const matches = q
+                    ? MODELS.filter((m) => m.toLowerCase().includes(q))
+                    : MODELS;
+            
+                  const itemsHtml = matches
+                    .map(
+                      (model) =>
+                        `<button type="button" data-value="${model.replace(/"/g, '&quot;')}" class="block w-full px-3.5 py-2.5 text-left text-sm text-slate-100 hover:bg-slate-800 active:bg-amber-500/20">${model}</button>`
+                    )
+                    .join('');
+            
+                  const customOption =
+                    `<button type="button" data-custom="1" class="block w-full border-t border-slate-800 px-3.5 py-2.5 text-left text-sm font-semibold text-amber-400 hover:bg-slate-800">Inny model (wpisz ręcznie)</button>`;
+            
+                  dropdown.innerHTML = (itemsHtml || `<div class="px-3.5 py-2.5 text-xs text-slate-400">Brak na liście — wpisz model ręcznie</div>`) + customOption;
+                  dropdown.classList.remove('hidden');
+                }
+            
+                function openDropdown() {
+                  renderList(input.value === 'Inny model (wpisz ręcznie)' ? '' : input.value);
+                }
+            
+                input.addEventListener('pointerdown', () => {
+                  setTimeout(openDropdown, 0);
+                });
+                input.addEventListener('focus', openDropdown);
+                input.addEventListener('input', () => renderList(input.value));
+            
+                dropdown.addEventListener('click', (e) => {
+                  const btn = e.target.closest('button');
+                  if (!btn) return;
+            
+                  if (btn.dataset.custom) {
+                    input.value = '';
+                    input.placeholder = 'Wpisz markę i dokładny model...';
+                    dropdown.classList.add('hidden');
+                    input.focus();
+                    return;
+                  }
+            
+                  input.value = btn.dataset.value || '';
+                  dropdown.classList.add('hidden');
+                });
+            
+                document.addEventListener('click', (e) => {
+                  if (!picker.contains(e.target)) {
+                    dropdown.classList.add('hidden');
+                  }
+                });
+              })();
+            </script>
               </div>
               <div class="space-y-1.5">
                 <label for="issue-type-select" class="block text-sm font-semibold text-slate-200">4. Główna usterka *</label>
