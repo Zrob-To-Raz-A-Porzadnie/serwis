@@ -7,7 +7,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta
     http-equiv="Content-Security-Policy"
-    content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.gstatic.com wss://*.firebaseio.com; object-src 'none'; base-uri 'self';"
+    content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.gstatic.com https://serwis-notify.piontekkamil08.workers.dev wss://*.firebaseio.com; object-src 'none'; base-uri 'self';"
   />
   <title>Zrób to raz, a porządnie — Zlecenia i Wyceny</title>
   <meta name="description" content="Zgłoszenia napraw wyłącznie na weekendy (najpóźniej do środy, maks. 4 osoby na dzień). Wycena przed naprawą, części zamawiam dopiero po Twoim potwierdzeniu." />
@@ -1172,7 +1172,19 @@
         errBox.classList.remove('hidden');
       }
     }
+const WORKER_URL = 'https://serwis-notify.piontekkamil08.workers.dev';
 
+    async function notifyTelegram({ model, issue, contact }) {
+      try {
+        await fetch(WORKER_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ model, issue, contact }),
+        });
+      } catch (err) {
+        console.warn('Nie udało się wysłać powiadomienia Telegram:', err);
+      }
+    }
     window.handleBookingSubmit = async function handleBookingSubmit(event) {
       event.preventDefault();
       showFormError('');
@@ -1265,6 +1277,11 @@
           await addDoc(collection(state.fbDb, 'weekendBookings'), {
             ...bookingData,
             serverCreatedAt: serverTimestamp(),
+          });
+          await notifyTelegram({
+            model: phoneModel,
+            issue: [issueType, issueDescription].filter(Boolean).join(' — '),
+            contact: [clientName, clientPhone].filter(Boolean).join(' • '),
           });
         } else {
           const localId = `local-${Date.now()}`;
